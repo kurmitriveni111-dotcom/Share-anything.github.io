@@ -1,0 +1,9 @@
+{
+  "name": "share-anything-signaling",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WebSocket signaling server for SHARE ANYTHING device pairing and WebRTC negotiation.",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server/server.js" }
+}
