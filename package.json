@@ -5,5 +5,5 @@
   "type": "module",
   "description": "WebSocket signaling server for SHARE ANYTHING device pairing and WebRTC negotiation.",
   "engines": { "node": ">=22" },
-  "scripts": { "start": "node server/server.js" }
+  "scripts": { "start": "node server.js"}
 }
