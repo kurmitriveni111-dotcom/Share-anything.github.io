@@ -1,9 +1,32 @@
 {
-  "name": "share-anything-signaling",
-  "version": "1.0.0",
+  "name": "share-anything-universal-device-network",
+  "version": "3.0.0",
   "private": true,
-  "type": "module",
-  "description": "WebSocket signaling server for SHARE ANYTHING device pairing and WebRTC negotiation.",
-  "engines": { "node": ">=22" },
-  "scripts": { "start": "node server.js"}
+  "description": "SHARE ANYTHING website, WebRTC signaling service and Android application source.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:web": "esbuild src/native-bridge.js --bundle --format=iife --target=es2020 --outfile=public/native-bridge.js",
+    "start": "npm run build:web && node server.js",
+    "dev": "npm run build:web && node server.js",
+    "android:prepare": "node scripts/prepare-android.mjs",
+    "android:debug": "npm run build:web && npm run android:prepare && cd android && ./gradlew assembleDebug",
+    "test": "node --test",
+    "check": "node scripts/check-release.mjs"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "ws": "^8.18.3",
+    "esbuild": "^0.25.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0"
+  }
 }

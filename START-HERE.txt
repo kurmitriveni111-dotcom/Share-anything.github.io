@@ -1,0 +1,39 @@
+SHARE ANYTHING — COMPLETE WEBSITE + ANDROID SOURCE (RELEASE 3.0)
+
+START HERE
+
+1. Extract this ZIP.
+2. Upload EVERYTHING inside the share-anything-network folder to the ROOT of a new GitHub repository.
+   IMPORTANT: package.json and server.js must appear at the repository root.
+3. In Render, create a Blueprint from that GitHub repository.
+   Or create a Node Web Service with:
+      Build command: npm install && npm run check
+      Start command: npm start
+      Health check: /health
+4. Open https://YOUR-SERVICE.onrender.com/health and check for {"ok":true}.
+5. Open https://YOUR-SERVICE.onrender.com and test two devices: create room, join, approve, send a small file, receive it.
+6. To build Android, add this GitHub repository variable:
+      SHARE_ANYTHING_WEBSITE_URL = https://YOUR-SERVICE.onrender.com
+7. Create your own permanent Android release keystore (see ANDROID-APK-GUIDE.md).
+8. Add these GitHub Actions secrets:
+      ANDROID_KEYSTORE_BASE64
+      ANDROID_KEYSTORE_PASSWORD
+      ANDROID_KEY_ALIAS
+      ANDROID_KEY_PASSWORD
+9. GitHub → Actions → Build SHARE ANYTHING for Android → Run workflow.
+10. Download the signed APK and AAB from the workflow artifacts.
+
+FIX FOR PREVIOUS RENDER ERROR
+- server.js is at the root of this repository.
+- package.json start script is "node server.js".
+- Do NOT use "node server/server.js".
+- This version uses CommonJS require() and does not have the old Import/import capitalization issue.
+
+IMPORTANT
+- The ZIP contains the complete website/backend/Android source and build workflow.
+- It does not contain a signed public APK yet. GitHub Actions creates that after the website URL and your private signing key are added.
+- Never upload your .jks file or signing passwords to the repository.
+- For difficult mobile networks, configure a TURN service in Render.
+- Render's free service may have a cold start after inactivity; a client ping runs while an active browser connection remains awake.
+
+Read README.md for full instructions, DEPLOYMENT-CHECKLIST.md for testing, RELEASE-STATUS.txt for verified/unverified items, and ANDROID-APK-GUIDE.md for signing.

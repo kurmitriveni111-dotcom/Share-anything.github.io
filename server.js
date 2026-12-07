@@ -1,292 +1,574 @@
-import http from 'node:http';
-import crypto from 'node:crypto';
-import { EventEmitter } from 'node:events';
+'use strict';
 
-const PORT = Number(process.env.PORT || 8080);
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { WebSocketServer, WebSocket } = require('ws');
+
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const WS_PATH = process.env.WS_PATH || '/signal';
+const ROOM_TTL_MS = intEnv('ROOM_TTL_MS', 6 * 60 * 60 * 1000, 60_000, 7 * 24 * 60 * 60 * 1000);
+const PENDING_TTL_MS = intEnv('PENDING_TTL_MS', 2 * 60 * 1000, 15_000, 15 * 60 * 1000);
+const MAX_ROOM_SIZE = intEnv('MAX_ROOM_SIZE', 8, 2, 20);
+const MAX_PENDING_PER_ROOM = intEnv('MAX_PENDING_PER_ROOM', 12, 1, 30);
+const MAX_ACTIVE_ROOMS = intEnv('MAX_ACTIVE_ROOMS', 2000, 10, 100_000);
+const MAX_MESSAGE_BYTES = intEnv('MAX_MESSAGE_BYTES', 256 * 1024, 1024, 2 * 1024 * 1024);
+const MAX_MESSAGES_PER_MINUTE = intEnv('MAX_MESSAGES_PER_MINUTE', 180, 20, 2000);
+const MAX_ROOM_ACTIONS_PER_MINUTE = intEnv('MAX_ROOM_ACTIONS_PER_MINUTE', 30, 5, 300);
+const MAX_CONNECTIONS_PER_IP = intEnv('MAX_CONNECTIONS_PER_IP', 60, 1, 500);
+const MAX_TOTAL_CONNECTIONS = intEnv('MAX_TOTAL_CONNECTIONS', 250, 10, 10_000);
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
+
 const rooms = new Map();
 const clients = new Map();
-const MAX_ROOM_SIZE = 12;
-const ROOM_TTL = 2 * 60 * 60 * 1000;
-const TURN_TTL_SECONDS = Math.max(300, Number(process.env.TURN_TTL_SECONDS || 3600));
-const WS_OPEN = 1;
+const ipConnections = new Map();
+const ipRoomActions = new Map();
 
-// Minimal RFC 6455 server connection. The browser only sends small JSON signaling messages;
-// file bytes use WebRTC DataChannels and never pass through this WebSocket implementation.
-class WSConnection extends EventEmitter {
-  constructor(socket, head = Buffer.alloc(0), maxPayload = 256 * 1024) {
-    super();
-    this.socket = socket;
-    this.readyState = WS_OPEN;
-    this.maxPayload = maxPayload;
-    this.buffer = Buffer.alloc(0);
-    this.fragments = [];
-    this.fragmentOpcode = 0;
-    socket.setNoDelay(true);
-    socket.on('data', chunk => this.consume(chunk));
-    socket.on('close', () => this.finish());
-    socket.on('error', err => { this.emit('error', err); this.finish(); });
-    if (head?.length) queueMicrotask(() => this.consume(head));
-  }
-  send(value) {
-    if (this.readyState !== WS_OPEN) return;
-    const data = Buffer.from(String(value));
-    this.socket.write(this.frame(0x1, data));
-  }
-  close(code = 1000, reason = '') {
-    if (this.readyState !== WS_OPEN) return;
-    const text = Buffer.from(String(reason).slice(0, 100));
-    const payload = Buffer.alloc(2 + text.length);
-    payload.writeUInt16BE(code, 0); text.copy(payload, 2);
-    this.readyState = 2;
-    try { this.socket.write(this.frame(0x8, payload)); } catch {}
-    this.socket.end();
-  }
-  frame(opcode, payload) {
-    const length = payload.length;
-    let header;
-    if (length < 126) { header = Buffer.alloc(2); header[1] = length; }
-    else if (length < 65536) { header = Buffer.alloc(4); header[1] = 126; header.writeUInt16BE(length, 2); }
-    else { header = Buffer.alloc(10); header[1] = 127; header.writeBigUInt64BE(BigInt(length), 2); }
-    header[0] = 0x80 | opcode;
-    return Buffer.concat([header, payload]);
-  }
-  consume(chunk) {
-    if (this.readyState === 3) return;
-    this.buffer = this.buffer.length ? Buffer.concat([this.buffer, chunk]) : chunk;
-    while (this.buffer.length >= 2) {
-      const b0 = this.buffer[0], b1 = this.buffer[1];
-      const fin = !!(b0 & 0x80), opcode = b0 & 0x0f, masked = !!(b1 & 0x80);
-      let length = b1 & 0x7f, offset = 2;
-      if (length === 126) { if (this.buffer.length < 4) return; length = this.buffer.readUInt16BE(2); offset = 4; }
-      else if (length === 127) {
-        if (this.buffer.length < 10) return;
-        const big = this.buffer.readBigUInt64BE(2);
-        if (big > BigInt(this.maxPayload)) { this.close(1009, 'Message too large'); return; }
-        length = Number(big); offset = 10;
-      }
-      if (!masked) { this.close(1002, 'Client frames must be masked'); return; }
-      if (length > this.maxPayload) { this.close(1009, 'Message too large'); return; }
-      const total = offset + 4 + length;
-      if (this.buffer.length < total) return;
-      const mask = this.buffer.subarray(offset, offset + 4); offset += 4;
-      const payload = Buffer.from(this.buffer.subarray(offset, offset + length));
-      this.buffer = this.buffer.subarray(total);
-      for (let i = 0; i < payload.length; i++) payload[i] ^= mask[i % 4];
-      if (opcode === 0x8) { this.readyState = 2; try { this.socket.write(this.frame(0x8, payload)); } catch {} this.socket.end(); this.finish(); return; }
-      if (opcode === 0x9) { try { this.socket.write(this.frame(0xA, payload)); } catch {} continue; }
-      if (opcode === 0xA) continue;
-      if (opcode === 0x1 || opcode === 0x2) {
-        if (this.fragmentOpcode) { this.close(1002, 'Nested fragmented message'); return; }
-        if (fin) this.emit('message', payload);
-        else { this.fragmentOpcode = opcode; this.fragments = [payload]; }
-      } else if (opcode === 0x0) {
-        if (!this.fragmentOpcode) { this.close(1002, 'Unexpected continuation'); return; }
-        this.fragments.push(payload);
-        if (fin) {
-          const complete = Buffer.concat(this.fragments);
-          const originalOpcode = this.fragmentOpcode;
-          this.fragmentOpcode = 0; this.fragments = [];
-          if (complete.length > this.maxPayload) { this.close(1009, 'Message too large'); return; }
-          if (originalOpcode === 0x1) this.emit('message', complete);
-        }
-      } else { this.close(1002, 'Unsupported frame'); return; }
-    }
-  }
-  finish() {
-    if (this.readyState === 3) return;
-    this.readyState = 3;
-    this.emit('close');
-  }
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.avif': 'image/avif',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
+};
+
+function intEnv(name, fallback, min, max) {
+  const raw = Number(process.env[name]);
+  return Number.isInteger(raw) ? Math.min(max, Math.max(min, raw)) : fallback;
 }
 
 function send(ws, payload) {
-  if (ws.readyState === WS_OPEN) ws.send(JSON.stringify(payload));
+  if (!ws || ws.readyState !== WebSocket.OPEN) return false;
+  try {
+    ws.send(JSON.stringify(payload));
+    return true;
+  } catch {
+    return false;
+  }
 }
+
 function safeName(value, fallback = 'Device') {
-  return String(value || fallback).replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 36) || fallback;
+  const result = String(value ?? '')
+    .replace(/[<>\u0000-\u001f\u007f]/g, '')
+    .trim()
+    .slice(0, 36);
+  return result || fallback;
 }
-function clientIceServers(clientId) {
-  const servers = [{ urls: 'stun:stun.l.google.com:19302' }];
-  if (!process.env.TURN_URL) return servers;
-  const urls = process.env.TURN_URL.split(',').map(value => value.trim()).filter(Boolean);
-  if (!urls.length) return servers;
-  const sharedSecret = process.env.TURN_SHARED_SECRET || '';
-  if (sharedSecret) {
-    // coturn REST API credentials: only this short-lived credential reaches the browser.
-    const username = `${Math.floor(Date.now() / 1000) + TURN_TTL_SECONDS}:${clientId}`;
-    const credential = crypto.createHmac('sha1', sharedSecret).update(username).digest('base64');
-    servers.push({ urls, username, credential });
-  } else if (process.env.TURN_USERNAME && process.env.TURN_CREDENTIAL) {
-    // Static credentials are supported for private testing only; browsers can read them.
-    servers.push({ urls, username: process.env.TURN_USERNAME, credential: process.env.TURN_CREDENTIAL });
+
+function safeDeviceInfo(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  const output = {};
+  for (const key of ['platform', 'browser', 'deviceType']) {
+    if (typeof value[key] === 'string') {
+      output[key] = value[key].replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 48);
+    }
   }
-  return servers;
+  return output;
 }
-function randomCode() {
+
+function makeCode() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = '';
-  for (let i = 0; i < 6; i++) code += alphabet[crypto.randomInt(alphabet.length)];
-  return code;
-}
-function createRoomCode() {
   let code;
-  do { code = randomCode(); } while (rooms.has(code));
+  do {
+    code = Array.from({ length: 6 }, () => alphabet[crypto.randomInt(alphabet.length)]).join('');
+  } while (rooms.has(code));
   return code;
 }
-function getClient(ws) { return clients.get(ws); }
-function getRoom(code) { return rooms.get(String(code || '').toUpperCase()); }
-function isMember(room, client) { return !!room && room.members.has(client.id); }
-function broadcast(room, payload, exceptId = null) {
-  for (const member of room.members.values()) if (member.id !== exceptId) send(member.ws, payload);
+
+function peerSummary(peer) {
+  return { peerId: peer.id, peerName: peer.name, deviceInfo: peer.deviceInfo || {} };
 }
-function cleanRoom(code) {
-  const room = rooms.get(code);
-  if (!room) return;
-  for (const pending of room.pending.values()) send(pending.ws, { type: 'join-failed', message: 'The sharing room has closed.' });
-  for (const member of room.members.values()) {
-    send(member.ws, { type: 'room-closed', reason: 'The sharing room has closed.' });
-    const client = clients.get(member.ws);
-    if (client) client.roomCode = null;
-    try { member.ws.close(1000, 'Room closed'); } catch {}
+
+function roomFor(peer) {
+  return peer?.roomCode ? rooms.get(peer.roomCode) || null : null;
+}
+
+function notifyRoom(room, exceptId, payload) {
+  for (const member of room.peers.values()) {
+    if (member.id !== exceptId) send(member.ws, payload);
   }
-  rooms.delete(code);
 }
-function removeClient(ws) {
-  const client = clients.get(ws);
-  if (!client) return;
-  clients.delete(ws);
-  const room = getRoom(client.roomCode);
-  if (!room) return;
-  room.members.delete(client.id);
-  for (const [requestId, req] of room.pending.entries()) if (req.client.id === client.id) room.pending.delete(requestId);
-  broadcast(room, { type: 'peer-left', peerId: client.id, peerName: client.name });
-  if (room.hostId === client.id) cleanRoom(room.code);
-  else if (room.members.size === 0 && room.pending.size === 0) rooms.delete(room.code);
+
+function limitRoomAction(ip) {
+  const now = Date.now();
+  let entry = ipRoomActions.get(ip);
+  if (!entry || now - entry.startedAt >= 60_000) {
+    entry = { startedAt: now, count: 0 };
+    ipRoomActions.set(ip, entry);
+  }
+  entry.count += 1;
+  return entry.count <= MAX_ROOM_ACTIONS_PER_MINUTE;
 }
-function leaveRoom(ws) {
-  const client = clients.get(ws);
-  if (!client || !client.roomCode) return;
-  const room = getRoom(client.roomCode);
-  if (!room) { client.roomCode = null; return; }
-  if (room.hostId === client.id) {
-    for (const pending of room.pending.values()) send(pending.ws, { type: 'join-failed', message: 'The room owner closed the sharing room.' });
-    for (const member of room.members.values()) {
-      if (member.id !== client.id) {
-        send(member.ws, { type: 'room-closed', reason: 'The room owner closed the sharing room.' });
-        const other = clients.get(member.ws); if (other) other.roomCode = null;
+
+function cancelPending(peer, reason = 'The join request was cancelled.') {
+  if (!peer?.requestedRoomCode) return;
+  const room = rooms.get(peer.requestedRoomCode);
+  if (room) {
+    for (const [requestId, request] of room.pending) {
+      if (request.peerId === peer.id) {
+        room.pending.delete(requestId);
+        send(room.peers.get(room.hostId)?.ws, { type: 'join-request-removed', requestId });
       }
     }
-    rooms.delete(room.code);
-  } else {
-    room.members.delete(client.id);
-    broadcast(room, { type: 'peer-left', peerId: client.id, peerName: client.name });
-    if (room.members.size === 0 && room.pending.size === 0) rooms.delete(room.code);
+    room.lastActivity = Date.now();
   }
-  for (const [requestId, pending] of room.pending.entries()) if (pending.client.id === client.id) room.pending.delete(requestId);
-  client.roomCode = null;
+  peer.requestedRoomCode = null;
+  if (reason && peer.ws.readyState === WebSocket.OPEN) {
+    send(peer.ws, { type: 'join-failed', reason });
+  }
+}
+
+function detachPeer(peer, reason = 'left') {
+  const room = roomFor(peer);
+  if (!room) return;
+
+  if (peer.isHost) {
+    rooms.delete(room.code);
+    for (const member of room.peers.values()) {
+      member.roomCode = null;
+      member.isHost = false;
+      if (member.id !== peer.id) {
+        send(member.ws, { type: 'room-closed', reason: 'The room owner closed the room.' });
+      }
+    }
+    for (const [requestId, request] of room.pending) {
+      const joining = clients.get(request.peerId);
+      if (joining) joining.requestedRoomCode = null;
+      send(joining?.ws, { type: 'join-failed', reason: 'The room owner closed the room.' });
+      send(peer.ws, { type: 'join-request-removed', requestId });
+    }
+    room.peers.clear();
+    room.pending.clear();
+    peer.roomCode = null;
+    peer.isHost = false;
+    return;
+  }
+
+  room.peers.delete(peer.id);
+  peer.roomCode = null;
+  peer.isHost = false;
+  room.lastActivity = Date.now();
+  notifyRoom(room, peer.id, {
+    type: 'peer-left',
+    peerId: peer.id,
+    peerName: peer.name,
+    reason
+  });
+  if (room.peers.size === 0 && room.pending.size === 0) rooms.delete(room.code);
+}
+
+function removeClient(peer, reason = 'disconnected') {
+  if (!peer || !clients.has(peer.id)) return;
+  cancelPending(peer, null);
+  detachPeer(peer, reason);
+  clients.delete(peer.id);
+  const remaining = (ipConnections.get(peer.ip) || 1) - 1;
+  if (remaining <= 0) ipConnections.delete(peer.ip);
+  else ipConnections.set(peer.ip, remaining);
+}
+
+function error(ws, message, code = 'BAD_REQUEST') {
+  send(ws, { type: 'error', code, message });
+}
+
+function resolvePublicFile(urlPath) {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(urlPath, 'http://local').pathname);
+  } catch {
+    return null;
+  }
+  if (pathname === '/') pathname = '/index.html';
+  const target = path.resolve(PUBLIC_DIR, `.${pathname}`);
+  const relative = path.relative(PUBLIC_DIR, target);
+  if (relative.startsWith('..') || path.isAbsolute(relative)) return null;
+  try {
+    return fs.statSync(target).isFile() ? target : null;
+  } catch {
+    return null;
+  }
 }
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-  res.setHeader('x-content-type-options', 'nosniff');
-  res.setHeader('cache-control', 'no-store');
-  if (url.pathname === '/health' || url.pathname === '/') {
-    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ ok: true, service: 'share-anything-signaling', websocket: '/signal', rooms: rooms.size, uptime: Math.round(process.uptime()) }));
-    return;
+  let url;
+  try {
+    url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  } catch {
+    res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
+    return res.end('Bad request');
   }
-  res.writeHead(404, { 'content-type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify({ ok: false, error: 'Not found' }));
+
+  if (url.pathname === '/health' || url.pathname === '/healthz') {
+    const body = JSON.stringify({
+      ok: true,
+      service: 'share-anything-network',
+      websocketPath: WS_PATH,
+      rooms: rooms.size,
+      connectedDevices: clients.size,
+      timestamp: new Date().toISOString()
+    });
+    res.writeHead(200, {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff'
+    });
+    return res.end(body);
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { allow: 'GET, HEAD', 'content-type': 'text/plain; charset=utf-8' });
+    return res.end('Method not allowed');
+  }
+
+  const file = resolvePublicFile(req.url);
+  if (!file) {
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', 'x-content-type-options': 'nosniff' });
+    return res.end('Not found');
+  }
+
+  let stat;
+  try {
+    stat = fs.statSync(file);
+  } catch {
+    res.writeHead(404);
+    return res.end('Not found');
+  }
+
+  const basename = path.basename(file);
+  const noCache = ['index.html', 'runtime-config.js', 'manifest.webmanifest', 'sw.js'].includes(basename);
+  res.writeHead(200, {
+    'content-type': MIME_TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
+    'content-length': stat.size,
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'DENY',
+    'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' ws: wss: stun: turn: turns:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+    'referrer-policy': 'strict-origin-when-cross-origin',
+    'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+    'cross-origin-opener-policy': 'same-origin',
+    'cache-control': noCache ? 'no-cache' : 'public, max-age=3600'
+  });
+  if (req.method === 'HEAD') return res.end();
+  fs.createReadStream(file).pipe(res);
 });
 
-function handleSocket(ws) {
-  const client = { id: crypto.randomUUID(), name: 'Device', roomCode: null, lastMessage: Date.now(), messageCount: 0 };
-  clients.set(ws, client);
-  send(ws, { type: 'hello', deviceId: client.id, serverTime: Date.now(), iceServers: clientIceServers(client.id) });
-
-  ws.on('message', raw => {
-    const current = getClient(ws); if (!current) return;
-    current.messageCount++;
-    const now = Date.now();
-    if (now - current.lastMessage > 10_000) current.messageCount = 1;
-    current.lastMessage = now;
-    if (current.messageCount > 80) { send(ws, { type: 'error', message: 'Too many signaling messages. Slow down.' }); return; }
-    let msg; try { msg = JSON.parse(raw.toString()); } catch { send(ws, { type: 'error', message: 'Invalid signaling message.' }); return; }
-    if (!msg || typeof msg.type !== 'string') return;
-
-    if (msg.type === 'create-room') {
-      if (current.roomCode) { send(ws, { type: 'error', message: 'Leave your current room first.' }); return; }
-      current.name = safeName(msg.deviceName);
-      const code = createRoomCode();
-      const room = { code, hostId: current.id, createdAt: now, members: new Map(), pending: new Map() };
-      room.members.set(current.id, { ...current, ws }); rooms.set(code, room); current.roomCode = code;
-      send(ws, { type: 'room-created', code, hostId: current.id, maxRoomSize: MAX_ROOM_SIZE, expiresAt: now + ROOM_TTL });
-      return;
-    }
-    if (msg.type === 'join-room') {
-      if (current.roomCode) { send(ws, { type: 'error', message: 'Leave your current room first.' }); return; }
-      const code = String(msg.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-      const room = getRoom(code);
-      if (!room) { send(ws, { type: 'join-failed', message: 'That room code is not active.' }); return; }
-      if (room.members.size + room.pending.size >= MAX_ROOM_SIZE) { send(ws, { type: 'join-failed', message: 'This room is full.' }); return; }
-      if (room.pending.size >= 10) { send(ws, { type: 'join-failed', message: 'Too many pending join requests.' }); return; }
-      current.name = safeName(msg.deviceName);
-      const requestId = crypto.randomUUID(); room.pending.set(requestId, { client: current, ws, createdAt: now });
-      const host = room.members.get(room.hostId);
-      if (!host || host.ws.readyState !== WS_OPEN) { room.pending.delete(requestId); send(ws, { type: 'join-failed', message: 'The room owner is offline.' }); return; }
-      send(host.ws, { type: 'join-request', requestId, peerId: current.id, peerName: current.name, deviceInfo: msg.deviceInfo || {} });
-      send(ws, { type: 'join-pending', requestId, code }); return;
-    }
-    if (msg.type === 'approve-join' || msg.type === 'deny-join') {
-      const room = getRoom(current.roomCode);
-      if (!room || room.hostId !== current.id) { send(ws, { type: 'error', message: 'Only the room owner can approve participants.' }); return; }
-      const requestId = String(msg.requestId || ''); const pending = room.pending.get(requestId); if (!pending) return;
-      room.pending.delete(requestId);
-      if (msg.type === 'deny-join') { send(pending.ws, { type: 'join-denied', message: 'The room owner declined the request.' }); send(ws, { type: 'join-request-removed', requestId }); return; }
-      if (pending.ws.readyState !== WS_OPEN) return;
-      const joined = { ...pending.client, ws: pending.ws, roomCode: room.code };
-      room.members.set(joined.id, joined); clients.set(pending.ws, joined);
-      send(pending.ws, { type: 'join-approved', code: room.code, hostId: room.hostId, peers: [...room.members.values()].filter(p => p.id !== joined.id).map(p => ({ id: p.id, name: p.name })) });
-      broadcast(room, { type: 'peer-joined', peer: { id: joined.id, name: joined.name } }, joined.id);
-      send(ws, { type: 'join-request-removed', requestId }); return;
-    }
-    if (msg.type === 'signal') {
-      const room = getRoom(current.roomCode);
-      if (!room || !isMember(room, current)) { send(ws, { type: 'error', message: 'You are not in an active room.' }); return; }
-      const target = room.members.get(String(msg.target || '')); if (!target || target.id === current.id) return;
-      const payload = msg.payload;
-      if (!payload || !['offer', 'answer', 'candidate'].includes(payload.kind)) return;
-      if (JSON.stringify(payload).length > 180_000) { send(ws, { type: 'error', message: 'Signaling payload is too large.' }); return; }
-      send(target.ws, { type: 'signal', from: current.id, fromName: current.name, payload }); return;
-    }
-    if (msg.type === 'leave-room') { leaveRoom(ws); send(ws, { type: 'left-room' }); return; }
-    if (msg.type === 'ping') { send(ws, { type: 'pong', at: Date.now() }); return; }
-    send(ws, { type: 'error', message: 'Unsupported signaling action.' });
-  });
-  ws.on('close', () => removeClient(ws));
-  ws.on('error', () => removeClient(ws));
-}
+const wss = new WebSocketServer({
+  noServer: true,
+  maxPayload: MAX_MESSAGE_BYTES,
+  perMessageDeflate: false
+});
 
 server.on('upgrade', (req, socket, head) => {
+  let pathname;
+  try {
+    pathname = new URL(req.url, `http://${req.headers.host || 'localhost'}`).pathname;
+  } catch {
+    socket.write('HTTP/1.1 400 Bad Request\r\n\r\n');
+    return socket.destroy();
+  }
+  if (pathname !== WS_PATH) {
+    socket.write('HTTP/1.1 404 Not Found\r\n\r\n');
+    return socket.destroy();
+  }
+
   const origin = req.headers.origin;
-  if (allowedOrigins.length && (!origin || !allowedOrigins.includes(origin))) { socket.write('HTTP/1.1 403 Forbidden\r\n\r\n'); socket.destroy(); return; }
-  const pathname = new URL(req.url || '/', 'http://localhost').pathname;
-  if (!['/signal', '/ws'].includes(pathname)) { socket.write('HTTP/1.1 404 Not Found\r\n\r\n'); socket.destroy(); return; }
-  const key = req.headers['sec-websocket-key'];
-  if (req.headers.upgrade?.toLowerCase() !== 'websocket' || !key) { socket.write('HTTP/1.1 400 Bad Request\r\n\r\n'); socket.destroy(); return; }
-  const accept = crypto.createHash('sha1').update(`${key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`).digest('base64');
-  socket.write(['HTTP/1.1 101 Switching Protocols','Upgrade: websocket','Connection: Upgrade',`Sec-WebSocket-Accept: ${accept}`,'\r\n'].join('\r\n'));
-  const ws = new WSConnection(socket, head);
-  handleSocket(ws);
+  if (ALLOWED_ORIGINS.length && origin && !ALLOWED_ORIGINS.includes(origin)) {
+    socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');
+    return socket.destroy();
+  }
+
+  if (clients.size >= MAX_TOTAL_CONNECTIONS) {
+    socket.write('HTTP/1.1 503 Service Unavailable\r\nRetry-After: 30\r\n\r\n');
+    return socket.destroy();
+  }
+
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = forwarded || req.socket.remoteAddress || 'unknown';
+  if ((ipConnections.get(ip) || 0) >= MAX_CONNECTIONS_PER_IP) {
+    socket.write('HTTP/1.1 429 Too Many Requests\r\n\r\n');
+    return socket.destroy();
+  }
+
+  wss.handleUpgrade(req, socket, head, ws => {
+    ws.clientIp = ip;
+    wss.emit('connection', ws, req);
+  });
 });
 
-setInterval(() => {
-  const now = Date.now();
-  for (const [code, room] of rooms.entries()) {
-    if (now - room.createdAt > ROOM_TTL) cleanRoom(code);
-    else for (const [id, pending] of room.pending.entries()) if (now - pending.createdAt > 90_000) { room.pending.delete(id); send(pending.ws, { type: 'join-failed', message: 'The approval request expired.' }); }
-  }
-}, 30_000).unref();
+wss.on('connection', ws => {
+  const id = crypto.randomUUID();
+  const peer = {
+    id,
+    ws,
+    ip: ws.clientIp || 'unknown',
+    name: 'Device',
+    deviceInfo: {},
+    roomCode: null,
+    requestedRoomCode: null,
+    isHost: false,
+    alive: true,
+    messageTimes: []
+  };
+  clients.set(id, peer);
+  ws.peer = peer;
+  ipConnections.set(peer.ip, (ipConnections.get(peer.ip) || 0) + 1);
 
-server.listen(PORT, '0.0.0.0', () => console.log(`SHARE ANYTHING is running on http://localhost:${PORT}`));
+  const iceServers = [
+    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }
+  ];
+  if (process.env.TURN_URL && process.env.TURN_USERNAME && process.env.TURN_CREDENTIAL) {
+    iceServers.push({
+      urls: process.env.TURN_URL.split(',').map(x => x.trim()).filter(Boolean),
+      username: process.env.TURN_USERNAME,
+      credential: process.env.TURN_CREDENTIAL
+    });
+  }
+
+  send(ws, {
+    type: 'hello',
+    deviceId: id,
+    serverTime: Date.now(),
+    iceServers,
+    maxRoomSize: MAX_ROOM_SIZE
+  });
+
+  ws.on('pong', () => { peer.alive = true; });
+  ws.on('message', (raw, isBinary) => {
+    if (isBinary) return error(ws, 'Signaling messages must be JSON text.');
+    const now = Date.now();
+    peer.messageTimes = peer.messageTimes.filter(time => now - time < 60_000);
+    if (peer.messageTimes.length >= MAX_MESSAGES_PER_MINUTE) {
+      return error(ws, 'Message rate limit exceeded. Slow down and try again.', 'RATE_LIMIT');
+    }
+    peer.messageTimes.push(now);
+
+    let msg;
+    try {
+      msg = JSON.parse(raw.toString());
+    } catch {
+      return error(ws, 'Invalid message format.');
+    }
+    if (!msg || typeof msg.type !== 'string') return error(ws, 'Message type is required.');
+
+    const currentRoom = roomFor(peer);
+    if (currentRoom) currentRoom.lastActivity = now;
+
+    switch (msg.type) {
+      case 'ping':
+        return send(ws, { type: 'pong', time: now });
+
+      case 'create-room': {
+        if (peer.roomCode || peer.requestedRoomCode) return error(ws, 'Leave your current room or cancel your pending request first.');
+        if (!limitRoomAction(peer.ip)) return error(ws, 'Too many room actions. Please wait one minute.', 'RATE_LIMIT');
+        if (rooms.size >= MAX_ACTIVE_ROOMS) return error(ws, 'The server is currently full. Try again later.', 'SERVER_BUSY');
+        peer.name = safeName(msg.deviceName, 'Host device');
+        const code = makeCode();
+        const room = {
+          code,
+          hostId: id,
+          peers: new Map(),
+          pending: new Map(),
+          createdAt: now,
+          lastActivity: now
+        };
+        peer.roomCode = code;
+        peer.isHost = true;
+        room.peers.set(id, peer);
+        rooms.set(code, room);
+        return send(ws, {
+          type: 'room-created',
+          code,
+          hostId: id,
+          maxRoomSize: MAX_ROOM_SIZE,
+          expiresAt: now + ROOM_TTL_MS
+        });
+      }
+
+      case 'join-room': {
+        if (peer.roomCode || peer.requestedRoomCode) return error(ws, 'Leave your current room or cancel your pending request first.');
+        if (!limitRoomAction(peer.ip)) return error(ws, 'Too many room actions. Please wait one minute.', 'RATE_LIMIT');
+        const code = String(msg.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+        if (code.length !== 6) return send(ws, { type: 'join-failed', reason: 'Enter a valid six-character room code.' });
+        const room = rooms.get(code);
+        if (!room) return send(ws, { type: 'join-failed', reason: 'That room code was not found. Check the code and try again.' });
+        if (room.peers.size >= MAX_ROOM_SIZE) return send(ws, { type: 'join-failed', reason: 'This room is full.' });
+        if (room.pending.size >= MAX_PENDING_PER_ROOM) return send(ws, { type: 'join-failed', reason: 'This room has too many pending requests.' });
+        if ([...room.pending.values()].some(request => request.peerId === id)) return error(ws, 'You already requested this room.');
+
+        peer.name = safeName(msg.deviceName, 'Guest device');
+        peer.deviceInfo = safeDeviceInfo(msg.deviceInfo);
+        const requestId = crypto.randomUUID();
+        peer.requestedRoomCode = code;
+        room.pending.set(requestId, {
+          requestId,
+          peerId: id,
+          peerName: peer.name,
+          deviceInfo: peer.deviceInfo,
+          createdAt: now
+        });
+        room.lastActivity = now;
+        send(ws, { type: 'join-pending', code, requestId });
+        const host = room.peers.get(room.hostId);
+        send(host?.ws, {
+          type: 'join-request',
+          requestId,
+          peerId: id,
+          peerName: peer.name,
+          deviceInfo: peer.deviceInfo
+        });
+        return;
+      }
+
+      case 'approve-join':
+      case 'deny-join': {
+        const room = roomFor(peer);
+        if (!room || !peer.isHost) return error(ws, 'Only the room owner can approve or deny devices.');
+        const requestId = String(msg.requestId || '');
+        const request = room.pending.get(requestId);
+        if (!request) return error(ws, 'That join request has expired.');
+        room.pending.delete(requestId);
+        const joining = clients.get(request.peerId);
+        if (joining) joining.requestedRoomCode = null;
+        send(ws, { type: 'join-request-removed', requestId });
+        if (!joining || joining.ws.readyState !== WebSocket.OPEN) return;
+
+        if (msg.type === 'deny-join') {
+          return send(joining.ws, { type: 'join-denied', reason: 'The room owner declined your request.' });
+        }
+        if (room.peers.size >= MAX_ROOM_SIZE) {
+          return send(joining.ws, { type: 'join-failed', reason: 'The room is now full.' });
+        }
+
+        joining.roomCode = room.code;
+        joining.isHost = false;
+        room.peers.set(joining.id, joining);
+        room.lastActivity = Date.now();
+        const existingPeers = [...room.peers.values()]
+          .filter(member => member.id !== joining.id)
+          .map(peerSummary);
+        send(joining.ws, {
+          type: 'join-approved',
+          code: room.code,
+          hostId: room.hostId,
+          peers: existingPeers,
+          maxRoomSize: MAX_ROOM_SIZE
+        });
+        notifyRoom(room, joining.id, { type: 'peer-joined', ...peerSummary(joining) });
+        return;
+      }
+
+      case 'signal': {
+        const room = roomFor(peer);
+        const targetId = String(msg.target || '');
+        const target = clients.get(targetId);
+        if (!room || !target || target.roomCode !== room.code) {
+          return error(ws, 'Signal recipient is not in your room.');
+        }
+        if (!msg.payload || typeof msg.payload !== 'object' || Array.isArray(msg.payload)) {
+          return error(ws, 'Signal payload is invalid.');
+        }
+        const kind = String(msg.payload.kind || '');
+        if (!['offer', 'answer', 'candidate'].includes(kind)) {
+          return error(ws, 'Unsupported signaling message.');
+        }
+        send(target.ws, {
+          type: 'signal',
+          from: peer.id,
+          fromName: peer.name,
+          payload: msg.payload
+        });
+        room.lastActivity = now;
+        return;
+      }
+
+      case 'leave-room': {
+        cancelPending(peer, null);
+        if (peer.roomCode) detachPeer(peer, 'left');
+        return send(ws, { type: 'left-room' });
+      }
+
+      default:
+        return error(ws, `Unknown message type: ${msg.type}`);
+    }
+  });
+
+  ws.on('close', () => removeClient(peer, 'disconnected'));
+  ws.on('error', () => removeClient(peer, 'connection error'));
+});
+
+const heartbeatTimer = setInterval(() => {
+  for (const ws of wss.clients) {
+    const peer = ws.peer;
+    if (!peer || !clients.has(peer.id)) continue;
+    if (!peer.alive) {
+      ws.terminate();
+      continue;
+    }
+    peer.alive = false;
+    try { ws.ping(); } catch { ws.terminate(); }
+  }
+}, 30_000);
+
+const cleanupTimer = setInterval(() => {
+  const now = Date.now();
+  for (const [code, room] of rooms) {
+    for (const [requestId, request] of room.pending) {
+      if (now - request.createdAt > PENDING_TTL_MS) {
+        room.pending.delete(requestId);
+        const joining = clients.get(request.peerId);
+        if (joining) joining.requestedRoomCode = null;
+        send(joining?.ws, { type: 'join-failed', reason: 'Your join request expired. Please request again.' });
+        send(room.peers.get(room.hostId)?.ws, { type: 'join-request-removed', requestId });
+      }
+    }
+    if (now - room.lastActivity > ROOM_TTL_MS) {
+      rooms.delete(code);
+      for (const member of room.peers.values()) {
+        member.roomCode = null;
+        member.isHost = false;
+        send(member.ws, { type: 'room-closed', reason: 'This room expired because it was inactive.' });
+      }
+      for (const request of room.pending.values()) {
+        const joining = clients.get(request.peerId);
+        if (joining) joining.requestedRoomCode = null;
+        send(joining?.ws, { type: 'join-failed', reason: 'The room expired before your request was approved.' });
+      }
+    }
+  }
+  for (const [ip, entry] of ipRoomActions) {
+    if (now - entry.startedAt > 60_000) ipRoomActions.delete(ip);
+  }
+}, 30_000);
+
+server.listen(PORT, HOST, () => {
+  console.log(`SHARE ANYTHING listening at http://${HOST}:${PORT} (WebSocket ${WS_PATH})`);
+});
+
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`${signal}: shutting down SHARE ANYTHING`);
+  clearInterval(heartbeatTimer);
+  clearInterval(cleanupTimer);
+  for (const ws of wss.clients) {
+    try { ws.close(1001, 'Server shutting down'); } catch { ws.terminate(); }
+  }
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(1), 8_000).unref();
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

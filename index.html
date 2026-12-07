@@ -1,830 +1,304 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080c14">
-  <meta name="description" content="SHARE ANYTHING — connect devices and transfer files directly, privately and across platforms.">
-  <title>SHARE ANYTHING — Connect Anything. Share Everything.</title>
-  <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#080c14;--bg2:#0d1420;--panel:#101a29;--panel2:#131f30;--panel3:#18263a;--line:rgba(152,181,215,.13);--line2:rgba(152,181,215,.22);--text:#edf5ff;--muted:#8292a8;--soft:#b5c3d5;--cyan:#59e0ed;--cyan2:#2caebe;--violet:#8a7aff;--green:#65d9a5;--orange:#f4b66f;--red:#ff7886;--shadow:0 18px 55px rgba(0,0,0,.28);--radius:18px;--sidebar:256px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh;font-size:14px;overflow-x:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}a{color:inherit;text-decoration:none}.ambient{position:fixed;z-index:-1;filter:blur(110px);opacity:.14;pointer-events:none;border-radius:50%}.ambient-a{width:440px;height:440px;background:#166c94;top:-200px;right:10%}.ambient-b{width:400px;height:400px;background:#50369d;bottom:-250px;left:30%}.app-shell{display:flex;min-height:100vh}.sidebar{width:var(--sidebar);position:fixed;inset:0 auto 0 0;background:rgba(9,14,23,.93);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;backdrop-filter:blur(20px)}.brand{height:82px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--line);flex-shrink:0}.brand-mark{width:34px;height:34px;border:1px solid rgba(89,224,237,.4);border-radius:11px;display:flex;align-items:center;justify-content:center;gap:2px;transform:rotate(-8deg);background:linear-gradient(135deg,rgba(89,224,237,.13),rgba(138,122,255,.13));box-shadow:0 0 26px rgba(89,224,237,.08)}.brand-mark span{display:block;width:3px;border-radius:6px;background:linear-gradient(var(--cyan),var(--violet));transform:skew(-22deg)}.brand-mark span:nth-child(1),.brand-mark span:nth-child(4){height:12px}.brand-mark span:nth-child(2){height:20px}.brand-mark span:nth-child(3){height:16px}.brand-copy{display:flex;flex-direction:column;gap:4px}.brand-copy strong{font-size:14px;letter-spacing:1.1px;font-weight:800}.brand-copy strong span{color:var(--cyan)}.brand-copy small{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.15px;color:var(--muted)}.sidebar-device{display:flex;align-items:center;gap:10px;padding:16px 18px;margin:12px 12px 5px;border:1px solid var(--line);background:linear-gradient(130deg,rgba(89,224,237,.06),rgba(138,122,255,.04));border-radius:13px}.device-avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,rgba(89,224,237,.17),rgba(138,122,255,.24));border:1px solid rgba(89,224,237,.24);display:grid;place-items:center;color:var(--cyan);font-size:18px}.device-ident{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}.device-ident strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.device-ident small{color:var(--muted);font-size:10px}.icon-button{width:35px;height:35px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--soft);font-size:17px;display:grid;place-items:center;transition:.2s}.icon-button:hover{border-color:rgba(89,224,237,.45);color:var(--cyan);background:rgba(89,224,237,.08)}.icon-button.tiny{width:27px;height:27px;font-size:13px}.nav-scroll{padding:8px 12px 18px;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#26364c transparent}.nav-group-label{padding:17px 10px 8px;font:9px 'DM Mono',monospace;letter-spacing:1.4px;color:#5f7188}.nav-item{width:100%;height:39px;padding:0 10px;display:flex;align-items:center;gap:11px;color:#91a1b6;border:1px solid transparent;background:transparent;border-radius:10px;text-align:left;font-size:11px;font-weight:650;position:relative;margin:2px 0;transition:.18s}.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}.nav-item.active{background:linear-gradient(100deg,rgba(89,224,237,.13),rgba(89,224,237,.035));border-color:rgba(89,224,237,.18);color:#eafcff}.nav-item.active:before{content:"";position:absolute;left:-13px;width:3px;height:19px;border-radius:0 5px 5px 0;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.nav-icon{font-size:17px;width:21px;text-align:center;color:#71869f}.nav-item.active .nav-icon{color:var(--cyan)}.nav-item kbd{margin-left:auto;font:8px 'DM Mono',monospace;color:#53657b}.nav-dot{display:none;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.nav-dot.on{display:block}.nav-count{background:var(--cyan);color:#071117;border-radius:20px;padding:2px 6px;font-size:9px;margin-left:auto}.sidebar-bottom{padding:12px 18px 14px;border-top:1px solid var(--line);flex-shrink:0}.server-status{display:flex;align-items:center;gap:8px;color:var(--muted);font:9px 'DM Mono',monospace}.status-light{width:7px;height:7px;border-radius:50%;background:#64748b;display:inline-block;box-shadow:0 0 0 3px rgba(100,116,139,.1)}.status-light.online{background:var(--green);box-shadow:0 0 0 3px rgba(101,217,165,.12),0 0 10px rgba(101,217,165,.5)}.status-light.warn{background:var(--orange);box-shadow:0 0 0 3px rgba(244,182,111,.12)}.sidebar-footer{display:flex;justify-content:space-between;margin-top:13px;color:#4e6076;font:8px 'DM Mono',monospace;letter-spacing:.7px}.main-column{margin-left:var(--sidebar);width:calc(100% - var(--sidebar));min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid var(--line);background:rgba(8,12,20,.48);backdrop-filter:blur(20px);position:sticky;top:0;z-index:20}.breadcrumb{display:flex;gap:10px;align-items:center;font:9px 'DM Mono',monospace;letter-spacing:1.1px;color:#5e7086}.breadcrumb b{color:#35475d}.breadcrumb strong{color:#c8d4e3;font:700 10px Manrope,sans-serif;letter-spacing:.2px}.top-actions{display:flex;align-items:center;gap:10px}.connection-pill{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:30px;font-size:10px;color:var(--muted)}.profile-button{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:9px;font-weight:800;letter-spacing:.5px;background:transparent;border:0;padding:4px 0}.profile-avatar{width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,rgba(89,224,237,.18),rgba(138,122,255,.25));display:grid;place-items:center;color:var(--cyan);border:1px solid rgba(89,224,237,.2);font-size:15px}.chevron{color:var(--muted);font-size:14px}.mobile-brand{display:none}.page-root{width:100%;max-width:1600px;margin:0 auto;padding:30px 36px 54px;flex:1;min-width:0}.app-footer{display:flex;justify-content:space-between;padding:14px 36px 18px;color:#52647b;font:8px 'DM Mono',monospace;letter-spacing:1.1px;border-top:1px solid var(--line)}.app-footer i{color:var(--green);font-style:normal;margin-left:6px}.mobile-nav{display:none}.toast-stack{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:8px;z-index:100;max-width:min(390px,calc(100vw - 28px))}.toast{background:#142235;border:1px solid var(--line2);border-radius:12px;padding:12px 15px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start;color:var(--text);font-size:11px;animation:toastIn .25s ease}.toast.success{border-color:rgba(101,217,165,.35)}.toast.error{border-color:rgba(255,120,134,.4)}.toast .toast-mark{color:var(--cyan);font-size:15px}.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,12,.72);backdrop-filter:blur(10px);z-index:90;display:grid;place-items:center;padding:18px}.modal-backdrop[hidden]{display:none}.modal{width:min(520px,100%);background:#111c2b;border:1px solid var(--line2);border-radius:19px;box-shadow:0 30px 90px rgba(0,0,0,.55);padding:22px}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}.modal-head h2{margin:5px 0 0;font-size:20px}.eyebrow{font:9px 'DM Mono',monospace;color:var(--cyan);letter-spacing:1.6px;margin:0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}.modal-content-text{color:var(--soft);line-height:1.7;font-size:12px}.form-stack{display:grid;gap:12px}.field{display:grid;gap:6px}.field label{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:1px}.field input,.field textarea,.field select,.search-input{width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:#0a1320;color:var(--text);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(89,224,237,.55)}
-/* shared components */
-.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px}.page-heading h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1.3px;margin:4px 0 7px;font-weight:800}.page-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}.page-kicker{font:9px 'DM Mono',monospace;color:var(--cyan);letter-spacing:1.6px}.heading-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:10px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.3px;transition:.2s;white-space:nowrap}.btn-primary{background:linear-gradient(110deg,#52dce8,#7e9aff);color:#07121d;box-shadow:0 7px 20px rgba(53,182,203,.14)}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(53,182,203,.25)}.btn-secondary{background:rgba(255,255,255,.035);border-color:var(--line2);color:#d7e3f1}.btn-secondary:hover{border-color:rgba(89,224,237,.42);background:rgba(89,224,237,.06)}.btn-quiet{background:transparent;border-color:var(--line);color:var(--muted)}.btn-quiet:hover{color:var(--text);border-color:var(--line2)}.btn-danger{background:rgba(255,120,134,.1);color:#ff9aa5;border-color:rgba(255,120,134,.22)}.btn-sm{padding:7px 10px;font-size:9px}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.panel{background:linear-gradient(145deg,rgba(19,31,48,.95),rgba(13,22,35,.94));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 42px rgba(0,0,0,.1)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px 13px;border-bottom:1px solid var(--line)}.panel-head h3{margin:0;font-size:12px;letter-spacing:-.2px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:9px}.panel-body{padding:18px}.panel-tag{color:var(--cyan);font:8px 'DM Mono',monospace;letter-spacing:1.2px}.muted{color:var(--muted)}.tiny-text{font-size:9px;color:var(--muted);line-height:1.6}.mono{font-family:'DM Mono',monospace}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:50px;padding:5px 8px;color:var(--muted);font:8px 'DM Mono',monospace;letter-spacing:.5px}.pill.good{color:var(--green);border-color:rgba(101,217,165,.22);background:rgba(101,217,165,.05)}.pill.warn{color:var(--orange);border-color:rgba(244,182,111,.22);background:rgba(244,182,111,.05)}.pill.bad{color:var(--red);border-color:rgba(255,120,134,.22);background:rgba(255,120,134,.05)}.divider{height:1px;background:var(--line);margin:15px 0}.empty-state{text-align:center;padding:30px 18px;color:var(--muted)}.empty-icon{width:48px;height:48px;border:1px solid var(--line2);background:rgba(89,224,237,.045);border-radius:15px;display:grid;place-items:center;margin:0 auto 12px;color:var(--cyan);font-size:22px}.empty-state strong{display:block;color:var(--soft);font-size:11px;margin-bottom:5px}.empty-state p{font-size:10px;line-height:1.6;margin:0 auto;max-width:340px}.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.stat-card{padding:17px 18px;position:relative;overflow:hidden}.stat-card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(89,224,237,.06);right:-35px;top:-40px;filter:blur(5px)}.stat-label{color:var(--muted);font-size:9px}.stat-value{font-size:27px;font-weight:800;letter-spacing:-1px;margin:7px 0 3px}.stat-foot{color:#687e96;font-size:9px}.stat-icon{position:absolute;right:16px;top:16px;color:var(--cyan);font-size:18px}.feature-card{padding:17px;border:1px solid var(--line);background:rgba(255,255,255,.018);border-radius:14px;transition:.2s;min-height:125px}.feature-card:hover{border-color:rgba(89,224,237,.28);background:rgba(89,224,237,.035);transform:translateY(-2px)}.feature-icon{width:32px;height:32px;border-radius:10px;border:1px solid rgba(89,224,237,.2);background:rgba(89,224,237,.08);color:var(--cyan);display:grid;place-items:center;font-size:16px;margin-bottom:12px}.feature-card h4{font-size:11px;margin:0 0 5px}.feature-card p{font-size:9px;line-height:1.6;color:var(--muted);margin:0}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:500px}.data-table th{text-align:left;color:#71849a;font:8px 'DM Mono',monospace;letter-spacing:1px;padding:11px 14px;border-bottom:1px solid var(--line);font-weight:400}.data-table td{padding:12px 14px;border-bottom:1px solid rgba(152,181,215,.07);font-size:10px;color:var(--soft)}.data-table tr:last-child td{border-bottom:0}.table-file{display:flex;align-items:center;gap:9px}.file-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:rgba(89,224,237,.08);color:var(--cyan);border:1px solid rgba(89,224,237,.13);flex-shrink:0}.file-icon.apk{background:rgba(101,217,165,.08);color:var(--green);border-color:rgba(101,217,165,.16)}.file-name{font-weight:700;color:#dce8f5;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-sub{font-size:8px;color:var(--muted);margin-top:3px}.progress{height:5px;background:#253349;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:20px;transition:width .2s}.dropzone{border:1px dashed rgba(115,159,194,.34);border-radius:15px;min-height:160px;display:grid;place-items:center;text-align:center;padding:22px;background:radial-gradient(ellipse at center,rgba(89,224,237,.055),transparent 65%);transition:.2s}.dropzone.dragover{border-color:var(--cyan);background:rgba(89,224,237,.09)}.dropzone-icon{width:42px;height:42px;margin:0 auto 10px;display:grid;place-items:center;border-radius:13px;background:rgba(89,224,237,.1);color:var(--cyan);font-size:22px}.dropzone h3{font-size:12px;margin:0 0 5px}.dropzone p{color:var(--muted);font-size:9px;margin:0 0 13px}.file-list{display:grid;gap:7px}.file-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.018)}.file-row .file-meta{min-width:0;flex:1}.file-row strong{font-size:10px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-row small{font-size:8px;color:var(--muted)}.file-row .remove-file{border:0;color:var(--muted);background:transparent;font-size:15px}.file-row .remove-file:hover{color:var(--red)}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}.toggle-row:last-child{border-bottom:0}.toggle-copy strong{display:block;font-size:10px}.toggle-copy small{display:block;font-size:9px;color:var(--muted);margin-top:4px;line-height:1.5}.switch{width:36px;height:20px;border-radius:20px;background:#344359;padding:3px;border:0;flex-shrink:0;transition:.2s}.switch:after{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#9aa9bc;transition:.2s}.switch.on{background:rgba(89,224,237,.45)}.switch.on:after{transform:translateX(16px);background:#e7fdff}.notice{display:flex;gap:10px;padding:12px 13px;border:1px solid rgba(89,224,237,.15);background:rgba(89,224,237,.045);border-radius:11px;color:var(--soft);font-size:9px;line-height:1.6}.notice strong{color:#dffaff}.notice.warn{border-color:rgba(244,182,111,.2);background:rgba(244,182,111,.04)}.notice-icon{font-size:14px;color:var(--cyan)}.notice.warn .notice-icon{color:var(--orange)}.segmented{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.12);gap:2px}.segmented button{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:7px;font-size:9px}.segmented button.active{background:rgba(89,224,237,.13);color:var(--cyan)}.search-row{display:flex;gap:8px;margin-bottom:14px}.search-input{flex:1;min-width:0;padding:9px 11px;font-size:10px}.select-control{border:1px solid var(--line2);border-radius:9px;background:#0a1320;color:var(--soft);padding:9px 11px;font-size:9px}
-/* dashboard */
-.hero-panel{position:relative;overflow:hidden;padding:25px 27px;border:1px solid rgba(89,224,237,.19);border-radius:20px;background:radial-gradient(ellipse at 76% 35%,rgba(79,122,199,.18),transparent 32%),linear-gradient(115deg,#142237 0%,#101a2b 48%,#14162d 100%);margin-bottom:16px}.hero-panel:before{content:"";position:absolute;right:6%;top:-110px;width:280px;height:280px;border:1px solid rgba(89,224,237,.1);border-radius:50%;box-shadow:0 0 0 24px rgba(89,224,237,.025),0 0 0 50px rgba(89,224,237,.02)}.hero-panel:after{content:"";position:absolute;right:13%;top:-60px;width:180px;height:180px;border:1px dashed rgba(138,122,255,.2);border-radius:50%;animation:rotate 34s linear infinite}.hero-content{position:relative;z-index:1;max-width:600px}.hero-content h1{font-size:clamp(25px,3vw,36px);line-height:1.12;letter-spacing:-1.5px;margin:9px 0 9px}.hero-content h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#aaa2ff);background-clip:text;color:transparent}.hero-content p{color:#9eafc4;font-size:10px;line-height:1.7;max-width:430px;margin:0 0 17px}.hero-actions{display:flex;gap:8px;flex-wrap:wrap}.hero-orbit{position:absolute;right:10%;top:50%;transform:translateY(-50%);width:150px;height:150px;border:1px solid rgba(89,224,237,.2);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(89,224,237,.12),transparent 65%)}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(138,122,255,.2);border-radius:50%;inset:17px}.hero-orbit:after{inset:36px;border-color:rgba(89,224,237,.3)}.orbit-core{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:var(--cyan);background:#102b3d;border:1px solid rgba(89,224,237,.4);box-shadow:0 0 25px rgba(89,224,237,.25);font-size:21px;z-index:2}.orbit-node{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 13px var(--cyan)}.orbit-node.n1{top:9px;left:40px}.orbit-node.n2{right:9px;bottom:38px;background:var(--violet);box-shadow:0 0 13px var(--violet)}.orbit-node.n3{left:19px;bottom:31px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:14px;margin-top:14px}.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.quick-action{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018);padding:13px 10px;text-align:left;color:var(--text);transition:.2s}.quick-action:hover{border-color:rgba(89,224,237,.28);background:rgba(89,224,237,.045)}.quick-action span{display:block;color:var(--cyan);font-size:17px;margin-bottom:9px}.quick-action strong{font-size:9px;display:block}.quick-action small{font-size:8px;color:var(--muted);display:block;margin-top:4px}.device-list{display:grid;gap:9px}.device-list-row{display:flex;align-items:center;gap:9px}.device-mini{width:29px;height:29px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan);background:rgba(89,224,237,.05)}.device-list-row>div:nth-child(2){min-width:0;flex:1}.device-list-row strong{font-size:9px;display:block}.device-list-row small{font-size:8px;color:var(--muted)}
-/* connection */
-.connection-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr);gap:14px}.connect-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.method-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018)}.method-card .method-symbol{font-size:18px;color:var(--cyan);margin-bottom:8px}.method-card strong{display:block;font-size:10px;margin-bottom:4px}.method-card p{font-size:8px;color:var(--muted);line-height:1.55;margin:0 0 9px}.room-code{font:800 29px 'DM Mono',monospace;letter-spacing:6px;color:var(--cyan);text-align:center;text-shadow:0 0 24px rgba(89,224,237,.25);padding:13px 0}.qr-wrap{width:190px;height:190px;margin:8px auto 13px;background:#fff;padding:10px;border-radius:14px;display:grid;place-items:center}.qr-wrap canvas,.qr-wrap img{max-width:100%;height:auto!important}.video-scan{width:100%;background:#05090f;border-radius:12px;max-height:270px;object-fit:cover}.peer-card{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:11px;margin-top:8px}.peer-card .peer-avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(89,224,237,.08);color:var(--cyan)}.peer-card .peer-copy{flex:1;min-width:0}.peer-card strong{font-size:10px;display:block}.peer-card small{font-size:8px;color:var(--muted)}.peer-actions{display:flex;gap:5px}.incoming-card{padding:12px;border:1px solid rgba(244,182,111,.24);background:rgba(244,182,111,.04);border-radius:12px;margin:8px 0}.incoming-card strong{font-size:10px}.incoming-card p{color:var(--muted);font-size:9px;line-height:1.5}.incoming-card .actions{display:flex;gap:7px}
-/* responsive */
-@keyframes rotate{to{transform:rotate(360deg)}}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:1100px){:root{--sidebar:230px}.page-root{padding:26px 24px 48px}.topbar{padding:0 24px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-orbit{right:5%;opacity:.55}.dashboard-grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:780px){:root{--sidebar:0px}.sidebar{transform:translateX(-100%);transition:transform .25s;width:270px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main-column{margin-left:0;width:100%;padding-bottom:62px}.topbar{height:58px;padding:0 15px}.mobile-brand{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.6px}.brand-mark.mini{width:25px;height:25px;border-radius:8px}.brand-mark.mini span:nth-child(1),.brand-mark.mini span:nth-child(4){height:9px}.brand-mark.mini span:nth-child(2){height:15px}.brand-mark.mini span:nth-child(3){height:12px}.breadcrumb{display:none}.top-actions{gap:7px}.profile-button{display:none}.connection-pill{padding:7px 9px;font-size:8px}.top-actions .icon-button{width:30px;height:30px}.page-root{padding:22px 15px 35px}.page-heading{align-items:flex-start;flex-direction:column;margin-bottom:18px}.heading-actions{width:100%}.heading-actions .btn{flex:1}.hero-panel{padding:22px 19px}.hero-orbit{right:-5%;width:125px;height:125px;opacity:.35}.hero-content{max-width:100%}.hero-content p{max-width:320px}.grid.two,.grid.three{grid-template-columns:1fr}.connection-layout{grid-template-columns:1fr}.dashboard-grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.app-footer{padding:11px 15px 13px;font-size:7px}.mobile-nav{position:fixed;z-index:35;bottom:0;left:0;right:0;height:62px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:rgba(8,13,22,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line)}.mobile-nav button{height:47px;min-width:52px;border:0;background:transparent;color:#7789a0;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}.mobile-nav button span{font-size:18px}.mobile-nav button small{font-size:8px}.mobile-nav button.active{color:var(--cyan)}.mobile-nav button.active span{filter:drop-shadow(0 0 6px rgba(89,224,237,.45))}.toast-stack{bottom:75px;right:12px}.modal{padding:18px}.connect-methods{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.hero-orbit{display:none}.stat-card{padding:14px}.stat-value{font-size:24px}.connect-methods{grid-template-columns:1fr}.page-heading h1{font-size:27px}.btn{padding:9px 11px}.heading-actions{flex-wrap:wrap}.heading-actions .btn{flex:1 1 auto}}
-/* light theme */
-body.light{color-scheme:light;--bg:#eef3f8;--bg2:#e7edf4;--panel:#fff;--panel2:#f7fafe;--panel3:#eaf1f8;--line:rgba(48,70,98,.12);--line2:rgba(48,70,98,.2);--text:#162336;--muted:#6a7d94;--soft:#40536b;--shadow:0 18px 55px rgba(31,52,78,.12)}body.light .sidebar{background:rgba(247,250,253,.96)}body.light .topbar{background:rgba(246,250,253,.82)}body.light .panel{background:linear-gradient(145deg,#fff,#f6f9fc)}body.light .hero-panel{background:radial-gradient(ellipse at 76% 35%,rgba(79,122,199,.13),transparent 32%),linear-gradient(115deg,#e4f6fa,#edf2ff)}body.light .hero-content p{color:#62758c}body.light .modal{background:#fff}body.light .field input,body.light .field textarea,body.light .field select,body.light .search-input,body.light .select-control{background:#f6f9fc;color:var(--text)}body.light .mobile-nav{background:rgba(247,250,253,.97)}body.light .app-footer{color:#71849a}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-  </style>
-  <script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
-  <script>window.SHARE_ANYTHING_SIGNAL_URL = "wss://YOUR-RENDER-SERVICE.onrender.com/signal";</script>
-  <script type="module">
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const bytes = value => { if (!Number.isFinite(value) || value < 0) return '—'; if (value < 1024) return `${value} B`; const units=['KB','MB','GB','TB']; let n=value/1024, i=0; while(n>=1024&&i<units.length-1){n/=1024;i++;} return `${n.toFixed(n>=100?0:1)} ${units[i]}`; };
-const timeText = value => { try { return new Date(value).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); } catch { return '—'; } };
-const fileKind = file => { const ext=(file.name.split('.').pop()||'').toLowerCase(); if(['apk','xapk','apks','aab','obb'].includes(ext)) return 'Applications'; if(['jpg','jpeg','png','webp','gif','svg','tif','tiff','bmp','heic'].includes(ext)) return 'Images'; if(['mp4','mkv','mov','avi','webm','3gp'].includes(ext)) return 'Videos'; if(['mp3','wav','aac','flac','m4a','ogg'].includes(ext)) return 'Audio'; if(['pdf','doc','docx','xls','xlsx','ppt','pptx','txt','rtf','csv'].includes(ext)) return 'Documents'; if(['zip','rar','7z','tar','gz','bz2'].includes(ext)) return 'Archives'; if(['glb','gltf','obj','stl','fbx'].includes(ext)) return '3D & Design'; return 'Other'; };
-const fileSymbol = name => { const k=fileKind({name}); return ({Applications:'▦',Images:'▧',Videos:'▶',Audio:'♫',Documents:'▤',Archives:'▣','3D & Design':'◇',Other:'⌑'})[k] || '⌑'; };
-const randomId = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-
-const state = {
-  page:'dashboard', deviceName:localStorage.getItem('sa-device-name') || `${/android/i.test(navigator.userAgent)?'Android':/iphone|ipad/i.test(navigator.userAgent)?'Apple':/windows/i.test(navigator.userAgent)?'Windows':'Browser'} Device`,
-  deviceId:null, ws:null, socketReady:false, socketIntent:null, roomCode:null, hostId:null, peers:new Map(), pendingJoins:new Map(),
-  selectedFiles:[], incoming:new Map(), incomingTexts:[], activeTransfers:new Map(), abortControllers:new Map(), transfers:[], received:[], previewUrl:null, previewId:null, contentQRReady:false, history:JSON.parse(localStorage.getItem('sa-history')||'[]'),
-  iceServers:[{urls:'stun:stun.l.google.com:19302'}], theme:localStorage.getItem('sa-theme')||'dark', filter:'All', search:'', db:null, opfs:null, installPrompt:null,
-  scannerStream:null, scannerFrame:null, transferWaiters:new Map(), trusted:JSON.parse(localStorage.getItem('sa-trusted')||'[]'), settings:JSON.parse(localStorage.getItem('sa-settings')||'{}')
-};
-
-const pages = {
-  dashboard:'Overview',connect:'Connect',send:'Send',receive:'Receive',applications:'Applications',files:'File Manager',media:'Media Studio',downloads:'Download Center',groups:'Group Sharing',content:'Clipboard & Content',contacts:'Contacts',history:'History',devices:'Devices',security:'Security',install:'Install',settings:'Settings'
-};
-
-function toast(message, type='info') {
-  const node=document.createElement('div'); node.className=`toast ${type}`; node.innerHTML=`<span class="toast-mark">${type==='success'?'✓':type==='error'?'!':'◈'}</span><span>${esc(message)}</span>`;
-  $('#toastStack').append(node); setTimeout(()=>node.remove(),4300);
-}
-function recordActivity(type, detail, status='Complete') {
-  const item={id:randomId(),type,detail,status,at:Date.now()};
-  state.history.unshift(item); state.history=state.history.slice(0,250); localStorage.setItem('sa-history',JSON.stringify(state.history));
-}
-function setTheme(theme) { state.theme=theme; document.body.classList.toggle('light',theme==='light'); localStorage.setItem('sa-theme',theme); }
-function updateHeader() {
-  $('#deviceNameLabel').textContent=state.deviceName; $('#profileShortName').textContent=state.deviceName.toUpperCase().slice(0,18); $('#deviceAvatar').textContent=/android/i.test(navigator.userAgent)?'▣':/iphone|ipad/i.test(navigator.userAgent)?'▤':'◈';
-  const connected=[...state.peers.values()].filter(p=>p.dc?.readyState==='open').length;
-  const pill=$('#topConnectionPill'); pill.innerHTML=`<span class="status-light ${connected?'online':''}"></span><span>${connected?`${connected} device${connected===1?'':'s'} connected`:'Not connected'}</span>`;
-  $('#connectionDot').classList.toggle('on',connected>0);
-  const count=state.incoming.size; $('#incomingCount').hidden=!count; $('#incomingCount').textContent=count;
-  $('#serverStatusText').textContent=state.socketReady?'Signaling service online':'Signaling service offline'; $('#serverLight').className=`status-light ${state.socketReady?'online':''}`;
-}
-function setPage(page) {
-  if (!pages[page]) return; state.page=page;
-  $$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  $$('.mobile-nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  $('#breadcrumbCurrent').textContent=pages[page]; renderPage(); $('#sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'});
-}
-function pageHeading(kicker,title,desc,actions='') { return `<div class="page-heading"><div><div class="page-kicker">${kicker}</div><h1>${title}</h1><p>${desc}</p></div>${actions?`<div class="heading-actions">${actions}</div>`:''}</div>`; }
-function panel(title,body,subtitle='',actions='') { return `<section class="panel"><div class="panel-head"><div><h3>${title}</h3>${subtitle?`<p>${subtitle}</p>`:''}</div>${actions}</div><div class="panel-body">${body}</div></section>`; }
-function empty(icon,title,desc,extra='') { return `<div class="empty-state"><div class="empty-icon">${icon}</div><strong>${title}</strong><p>${desc}</p>${extra?`<div style="margin-top:13px">${extra}</div>`:''}</div>`; }
-function btn(action,label,kind='secondary',extra='') { const match=extra.match(/class=\"([^\"]*)\"/); const extraClass=match?match[1].split(/\s+/).filter(c=>!['btn','btn-primary','btn-secondary','btn-quiet','btn-danger'].includes(c)).join(' '):''; const clean=extra.replace(/class=\"[^\"]*\"/,''); return `<button class=\"btn btn-${kind} ${extraClass}\" data-action=\"${action}\" ${clean}>${label}</button>`; }
-function onlinePeers() { return [...state.peers.entries()].filter(([,p])=>p.dc?.readyState==='open').map(([id,p])=>({id,name:p.name||'Device',pc:p.pc,dc:p.dc})); }
-function deviceListMarkup() {
-  const peers=onlinePeers(); if(!peers.length) return empty('⌁','No connected devices','Create a room and approve another device to begin sharing.');
-  return `<div class="device-list">${peers.map(p=>`<div class="device-list-row"><div class="device-mini">▣</div><div><strong>${esc(p.name)}</strong><small>Peer-to-peer channel active</small></div><span class="pill good">CONNECTED</span></div>`).join('')}</div>`;
-}
-function fileRowMarkup(file,index) { const name=file.name||file.fileName||'File'; return `<div class="file-row"><div class="file-icon ${fileKind({name})==='Applications'?'apk':''}">${fileSymbol(name)}</div><div class="file-meta"><strong title="${esc(name)}">${esc(name)}</strong><small>${bytes(file.size)} · ${esc(fileKind({name}))}${file.relativePath?` · ${esc(file.relativePath)}`:''}</small></div><button class="remove-file" data-action="remove-selected" data-index="${index}" title="Remove">×</button></div>`; }
-function stat(label,value,foot,icon) { return `<div class="panel stat-card"><span class="stat-icon">${icon}</span><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></div>`; }
-
-function renderDashboard() {
-  const sent=state.history.filter(x=>x.type==='Sent').length, received=state.received.length, peers=onlinePeers().length;
-  const recent=state.history.slice(0,5);
-  return `${pageHeading('UNIVERSAL DEVICE NETWORK','Connect anything. <span style="color:var(--cyan)">Share everything.</span>','A single workspace for device pairing, direct transfers, applications and your received library.',btn('go-connect','＋ Connect device','primary'))}
-    <section class="hero-panel"><div class="hero-content"><div class="page-kicker">YOUR DEVICES · ONE SHARING SPACE</div><h1>Move files. Not obstacles.<br><em>Across every screen.</em></h1><p>Pair with a short code or QR invitation, approve the other device, then send files directly over an encrypted peer-to-peer connection.</p><div class="hero-actions">${btn('go-send','↗ Start sending','primary')}${btn('create-room','⌁ Create a room','secondary')}</div></div><div class="hero-orbit"><span class="orbit-node n1"></span><span class="orbit-node n2"></span><span class="orbit-node n3"></span><div class="orbit-core">⇄</div></div></section>
-    <div class="grid four">${stat('CONNECTED DEVICES',peers,peers?'Active peer connections':'Waiting for a device','⌁')}${stat('FILES RECEIVED',received,received?'In your local library':'No received files yet','⇩')}${stat('TRANSFERS RECORDED',state.history.length,'Local activity history','◷')}${stat('FILES READY TO SEND',state.selectedFiles.length,bytes(state.selectedFiles.reduce((n,f)=>n+f.size,0)),'↗')}</div>
-    <div class="dashboard-grid"><div class="grid" style="gap:14px">${panel('Quick actions',`<div class="quick-actions"><button class="quick-action" data-action="go-send"><span>↗</span><strong>Send files</strong><small>Choose any files</small></button><button class="quick-action" data-action="go-connect"><span>⌁</span><strong>Connect device</strong><small>QR or pairing code</small></button><button class="quick-action" data-action="go-receive"><span>↙</span><strong>Receive</strong><small>Manage incoming</small></button><button class="quick-action" data-action="go-files"><span>▤</span><strong>File library</strong><small>Browse received</small></button></div>`,'The essentials, one tap away')}${panel('Recent activity',recent.length?`<div class="table-wrap"><table class="data-table"><thead><tr><th>ACTIVITY</th><th>DETAIL</th><th>WHEN</th></tr></thead><tbody>${recent.map(x=>`<tr><td><span class="pill ${x.status==='Failed'?'bad':'good'}">${esc(x.type)}</span></td><td>${esc(x.detail)}</td><td>${timeText(x.at)}</td></tr>`).join('')}</tbody></table></div>`:empty('◷','Nothing here yet','Your sent and received activity will appear here.'),'Stored on this device only',btn('go-history','View history','quiet','class="btn btn-quiet btn-sm"'))}</div><div class="grid" style="gap:14px">${panel('Live device network',deviceListMarkup(),'Connected devices in this session',btn('go-devices','Manage','quiet','class="btn btn-quiet btn-sm"'))}${panel('Connection status',`<div class="notice"><span class="notice-icon">⬡</span><div><strong>${state.socketReady?'Signaling service available':'Signaling service unavailable'}</strong><br>${state.socketReady?'Pairing requests and connection negotiation are ready. File bytes travel over WebRTC where possible.':'Start the project server and reload this page to enable pairing.'}</div></div><div class="divider"></div><div class="toggle-row"><div class="toggle-copy"><strong>Account-free sessions</strong><small>No account is required for a temporary sharing room.</small></div><span class="pill good">ACTIVE</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Local-first file flow</strong><small>Files do not pass through this signaling server.</small></div><span class="pill good">P2P</span></div>`,'Privacy-first by default')}</div></div>`;
-}
-
-function renderConnect() {
-  const peers=onlinePeers();
-  const invite=state.roomCode?`${location.origin}${location.pathname}?room=${encodeURIComponent(state.roomCode)}`:'';
-  let qr='<div class="empty-state"><div class="empty-icon">▦</div><strong>Create a room to generate a QR</strong><p>The QR contains a temporary room invitation, not access to your files.</p></div>';
-  if (invite) qr=`<div class="qr-wrap"><canvas id="inviteQR" width="170" height="170"></canvas></div><div class="room-code">${esc(state.roomCode)}</div><p class="tiny-text" style="text-align:center">PAIRING CODE · EXPIRES WITH THIS ROOM</p><div class="field"><label>INVITATION LINK</label><input id="inviteLink" readonly value="${esc(invite)}"></div><div class="heading-actions" style="margin-top:9px;justify-content:center">${btn('copy-invite','Copy invitation link','secondary')}${btn('copy-code','Copy code','quiet')}</div>`;
-  const joinRequests=[...state.pendingJoins.entries()].map(([id,p])=>`<div class="incoming-card"><strong>${esc(p.name)} wants to join</strong><p>Approve only if you recognize this device. Approval allows it to connect to participants in this room.</p><div class="actions"><button class="btn btn-primary btn-sm" data-action="approve-join" data-request="${id}">Approve</button><button class="btn btn-danger btn-sm" data-action="deny-join" data-request="${id}">Decline</button></div></div>`).join('');
-  const peerHtml=peers.length?peers.map(p=>`<div class="peer-card"><div class="peer-avatar">▣</div><div class="peer-copy"><strong>${esc(p.name)}</strong><small>Secure WebRTC data channel</small></div><span class="pill good">ONLINE</span><button class="btn btn-quiet btn-sm" data-action="disconnect-peer" data-peer="${p.id}">Disconnect</button></div>`).join(''):empty('⌁','No active peer connections','Connected devices appear here after pairing is approved.');
-  return `${pageHeading('DEVICE NETWORK','Connect devices','Pair any browser-enabled device with a temporary room code, QR invitation or share link.',btn('create-room','＋ Create new room','primary'))}
-    <div class="connection-layout"><div class="grid" style="gap:14px">${panel('Choose how to connect',`<div class="connect-methods"><div class="method-card"><div class="method-symbol">▦</div><strong>QR code pairing</strong><p>Show a QR invitation on one device and scan it with another device camera.</p><span class="pill good">AVAILABLE</span></div><div class="method-card"><div class="method-symbol">⌗</div><strong>Six-character code</strong><p>Enter the temporary code shown by the room owner.</p><span class="pill good">AVAILABLE</span></div><div class="method-card"><div class="method-symbol">↗</div><strong>Invitation link</strong><p>Open the link on the second device to prefill the room code.</p><span class="pill good">AVAILABLE</span></div><div class="method-card"><div class="method-symbol">⌁</div><strong>Same Wi-Fi / Internet</strong><p>WebRTC attempts a direct path. TURN relay may be needed on restrictive networks.</p><span class="pill warn">NETWORK-DEPENDENT</span></div></div><div class="divider"></div><div class="grid two"><div><div class="panel-tag">HOST A SESSION</div><p class="tiny-text">Create a temporary room and approve every incoming participant.</p>${btn('create-room','Create sharing room','primary','style="width:100%"')}</div><div><div class="panel-tag">JOIN A SESSION</div><div class="field" style="margin:8px 0"><label>ROOM CODE</label><input id="joinCodeInput" maxlength="6" placeholder="e.g. 8K4P2Q" autocapitalize="characters"></div>${btn('join-room','Join with code','secondary','style="width:100%"')}</div></div>`,'Your identity is this device session')}
-      ${panel('Room invitation',qr,'Share the temporary code or QR with the device you want to pair.')}
-      ${panel('QR scanner',`<div id="scannerArea">${empty('▦','Use your device camera','Scan a SHARE ANYTHING invitation QR. Camera permission is requested only after you start the scanner.',btn('start-scanner','Start camera scanner','secondary'))}</div>`,'Camera scanner works where BarcodeDetector is supported')}
-    </div><div class="grid" style="gap:14px">${panel('Pending approvals',joinRequests||empty('◉','No requests waiting','When a device enters your code, its request will appear here.'),'You control who joins this room')}${panel('Connected devices',peerHtml,`${peers.length} active device${peers.length===1?'':'s'}`,state.roomCode?btn('leave-room','Close room & disconnect','danger'):'')}${panel('Connection details',`<div class="toggle-row"><div class="toggle-copy"><strong>Room status</strong><small>${state.roomCode?'Room '+esc(state.roomCode):'No active room'}</small></div><span class="pill ${state.roomCode?'good':'warn'}">${state.roomCode?'ACTIVE':'INACTIVE'}</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Transport</strong><small>WebRTC DataChannel · DTLS encrypted</small></div><span class="pill good">P2P</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Room participant limit</strong><small>Temporary room limit is enforced by the signaling server</small></div><span class="pill">12</span></div>`,'Session metadata')}
-    </div></div>`;
-}
-
-function renderSend() {
-  const files=state.selectedFiles;
-  const peers=onlinePeers();
-  const total=files.reduce((n,f)=>n+f.size,0);
-  const outgoing=[...state.activeTransfers.values()].filter(x=>x.direction==='out');
-  const outgoingMarkup=outgoing.map(x=>`<div class=\"file-row\"><div class=\"file-icon\">↗</div><div class=\"file-meta\"><strong>${esc(x.label)}</strong><small>${esc(x.status)} · ${bytes(x.done)} / ${bytes(x.total)}</small><div class=\"progress\" style=\"margin-top:6px\"><span style=\"width:${x.total?Math.min(100,x.done/x.total*100):0}%\"></span></div></div><button class=\"btn btn-danger btn-sm\" data-action=\"cancel-transfer\" data-transfer=\"${x.id}\">Cancel</button></div>`).join('');
-  return `${pageHeading('UNIVERSAL SHARING','Send anything','Select files or folders, choose connected devices and send the original bytes without automatic conversion.',btn('go-connect','⌁ Connect a device','secondary'))}
-    <div class="grid" style="gap:14px"><section class="panel"><div class="panel-head"><div><h3>Choose what to send</h3><p>All accessible file types · original quality preserved</p></div><span class="pill">${files.length} SELECTED</span></div><div class="panel-body"><div class="dropzone" id="dropzone"><div><div class="dropzone-icon">⇧</div><h3>Drop files here to add them to your transfer queue</h3><p>Or browse your device to select one or more files.</p><div class="heading-actions" style="justify-content:center"><button class="btn btn-primary" data-action="browse-files">Browse files</button><button class="btn btn-secondary" data-action="browse-folders">Browse folders</button><button class="btn btn-secondary" data-action="browse-apks">Select APKs</button></div></div></div><div class="heading-actions" style="justify-content:flex-start;margin-top:13px"><button class="btn btn-quiet btn-sm" data-action="browse-media">Select photos & videos</button><button class="btn btn-quiet btn-sm" data-action="clear-selected" ${files.length?'':'disabled'}>Clear selection</button></div>${files.length?`<div class="divider"></div><div class="file-list">${files.map(fileRowMarkup).join('')}</div><div class="divider"></div><div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><strong style="font-size:11px">${files.length} files · ${bytes(total)}</strong><div class="tiny-text">Selected content remains on this device until sent.</div></div><span class="pill good">READY</span></div>`:empty('⇧','Your send queue is empty','Choose files, folders, APK packages or media. Folder paths are preserved when the browser provides them.')}</div></section>
-    <section class="panel"><div class="panel-head"><div><h3>Choose destination devices</h3><p>Each recipient must be online and have an active data channel.</p></div><span class="pill ${peers.length?'good':'warn'}">${peers.length} ONLINE</span></div><div class="panel-body">${peers.length?`<div class="file-list">${peers.map(p=>`<label class="file-row"><input type="checkbox" class="recipient-check" value="${p.id}" checked><div class="device-mini">▣</div><div class="file-meta"><strong>${esc(p.name)}</strong><small>Connected via WebRTC</small></div><span class="pill good">READY</span></label>`).join('')}</div>`:empty('⌁','No destination available','Connect another device before starting a transfer.',btn('go-connect','Connect device','primary'))}<div class="divider"></div><div class="notice"><span class="notice-icon">⬡</span><div>Transfers are direct when WebRTC can establish a peer path. If a TURN relay is used, network traffic may pass through that relay. The signaling service does not receive file contents.</div></div><div class="heading-actions" style="justify-content:flex-end;margin-top:14px">${btn('send-selected',`↗ Send ${files.length||''} file${files.length===1?'':'s'}`,'primary',!files.length||!peers.length?'disabled':'')}</div></div></section>
-    </div>${outgoing.length?panel('Outgoing transfers',outgoingMarkup,'Approval and transfer progress for your selected recipients'):''}`;
-}
-
-function renderReceive() {
-  const reqs=[...state.incoming.entries()];
-  const active=[...state.activeTransfers.values()];
-  const reqMarkup=reqs.length?reqs.map(([id,x])=>`<div class="incoming-card"><div style="display:flex;justify-content:space-between;gap:10px"><strong>${esc(x.peerName)} wants to send files</strong><span class="pill warn">APPROVAL</span></div><p>${x.files.length} file(s) · ${bytes(x.totalSize)}<br>${x.files.slice(0,5).map(f=>esc(f.name)).join(' · ')}${x.files.length>5?' …':''}</p><div class="actions"><button class="btn btn-primary btn-sm" data-action="accept-transfer" data-peer="${id}">Accept files</button><button class="btn btn-danger btn-sm" data-action="reject-transfer" data-peer="${id}">Reject</button></div></div>`).join(''):empty('↙','Your inbox is clear','When a connected device sends you something, you can review the sender and file list before accepting.');
-  const activeMarkup=active.length?active.map(x=>`<div class="file-row"><div class="file-icon">${x.direction==='in'?'↙':'↗'}</div><div class="file-meta"><strong>${esc(x.label)}</strong><small>${esc(x.status)} · ${bytes(x.done||0)} / ${bytes(x.total||0)}</small><div class="progress" style="margin-top:6px"><span style="width:${x.total?Math.min(100,(x.done/x.total)*100):0}%"></span></div></div><span class="pill">${x.direction==='in'?'RECEIVING':'SENDING'}</span><button class="btn btn-danger btn-sm" data-action="cancel-transfer" data-transfer="${x.id}">Cancel</button></div>`).join(''):empty('⇄','No active transfers','Live transfer progress appears here.');
-  return `${pageHeading('INCOMING FILES','Receive workspace','Review incoming requests, approve trusted senders and track files as they arrive.',btn('go-connect','⌁ Connect device','secondary'))}
-    <div class="grid two"><div class="grid" style="gap:14px">${panel('Incoming requests',reqMarkup,'Approval is always required in this web version')}${panel('Receive preferences',`<div class="toggle-row"><div class="toggle-copy"><strong>Ask before receiving</strong><small>Review sender, file count and total size.</small></div><span class="pill good">ON</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Trusted devices</strong><small>Trust labels are remembered locally but do not bypass approval.</small></div><span class="pill">${state.trusted.length}</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Browser storage</strong><small>Received files are kept in Origin Private File System when supported, otherwise in local browser storage.</small></div><span class="pill">LOCAL</span></div>`,'Safety-first receiving')}</div><div class="grid" style="gap:14px">${panel('Active transfer queue',activeMarkup,'Direct data channel progress')}${panel('Recent received files',state.received.slice(0,5).length?`<div class="file-list">${state.received.slice(0,5).map(f=>`<div class="file-row"><div class="file-icon">${fileSymbol(f.name)}</div><div class="file-meta"><strong>${esc(f.name)}</strong><small>${bytes(f.size)} · ${timeText(f.receivedAt)}</small></div><button class="btn btn-quiet btn-sm" data-action="preview-received" data-file="${f.id}">Preview</button><button class="btn btn-quiet btn-sm" data-action="download-received" data-file="${f.id}">Save</button></div>`).join('')}</div>`:empty('⇩','Nothing received yet','Completed files appear in your library.'),`Stored on this device`)} </div></div>`;
-}
-
-function renderApplications() {
-  const apks=state.selectedFiles.filter(f=>['apk','xapk','apks','aab','obb'].includes((f.name.split('.').pop()||'').toLowerCase()));
-  const receivedApks=state.received.filter(f=>['apk','xapk','apks','aab','obb'].includes((f.name.split('.').pop()||'').toLowerCase()));
-  return `${pageHeading('APPLICATION CENTER','Application sharing','A dedicated workspace for APK-family package files. The browser can transfer packages but cannot extract every Android package detail or install silently.',btn('browse-apks','＋ Select application files','primary'))}
-    <div class="grid three">${stat('PACKAGE FILES SELECTED',apks.length,'In the send queue','▦')}${stat('PACKAGES RECEIVED',receivedApks.length,'In local library','⇩')}${stat('INSTALLATION', 'MANUAL','Receiver confirms through Android','⬡')}</div>
-    <div class="grid two" style="margin-top:14px"><div class="panel"><div class="panel-head"><div><h3>Application package queue</h3><p>APK · XAPK · APKS · AAB · OBB</p></div>${btn('browse-apks','Add packages','secondary','class="btn btn-secondary btn-sm"')}</div><div class="panel-body">${apks.length?`<div class="file-list">${apks.map(f=>fileRowMarkup(f,state.selectedFiles.indexOf(f))).join('')}</div>`:empty('▦','No app packages selected','Choose package files from device storage. AAB and split packages may need a compatible installer on Android.')}</div></div>
-    <div class="panel"><div class="panel-head"><div><h3>Received applications</h3><p>Packages saved in this browser's received library</p></div><span class="pill">${receivedApks.length} ITEMS</span></div><div class="panel-body">${receivedApks.length?`<div class="file-list">${receivedApks.map(f=>`<div class="file-row"><div class="file-icon apk">▦</div><div class="file-meta"><strong>${esc(f.name)}</strong><small>${bytes(f.size)} · ${timeText(f.receivedAt)}</small></div><button class="btn btn-quiet btn-sm" data-action="download-received" data-file="${f.id}">Download</button></div>`).join('')}</div>`:empty('▦','No packages received','Incoming APK and package files are listed here after acceptance.')}</div></div></div>
-    <div class="notice warn" style="margin-top:14px"><span class="notice-icon">⚠</span><div><strong>Android package safety.</strong> Only install files from sources you trust. The website does not install APKs automatically, does not bypass Android package verification and cannot guarantee that a package is safe.</div></div>`;
-}
-
-function renderFiles() {
-  const term=state.search.toLowerCase();
-  const items=state.received.filter(f=>(state.filter==='All'||fileKind({name:f.name})===state.filter)&&(!term||f.name.toLowerCase().includes(term)));
-  const categories=['All','Applications','Images','Videos','Audio','Documents','Archives','3D & Design','Other'];
-  return `${pageHeading('PERSONAL LIBRARY','File Manager','Browse files received in this browser. This is not an unrestricted explorer of every folder on your phone or computer.',btn('go-send','↗ Send more files','primary'))}
-    <div class="grid four">${stat('TOTAL FILES',state.received.length,'Received in this browser','▤')}${stat('LIBRARY SIZE',bytes(state.received.reduce((n,f)=>n+f.size,0)),'Local received items','▧')}${stat('APPLICATIONS',state.received.filter(f=>fileKind({name:f.name})==='Applications').length,'Package files','▦')}${stat('CATEGORIES',new Set(state.received.map(f=>fileKind({name:f.name}))).size,'With received items','⌗')}</div>
-    <section class="panel" style="margin-top:14px"><div class="panel-head"><div><h3>Received files</h3><p>Download, preview, remove or send a file again.</p></div><span class="pill">${items.length} SHOWN</span></div><div class="panel-body"><div class="search-row"><input class="search-input" id="fileSearch" placeholder="Search files by name…" value="${esc(state.search)}"><select class="select-control" id="fileFilter">${categories.map(c=>`<option ${state.filter===c?'selected':''}>${c}</option>`).join('')}</select></div>${items.length?`<div class="table-wrap"><table class="data-table"><thead><tr><th>FILE</th><th>TYPE</th><th>SIZE</th><th>RECEIVED</th><th>ACTIONS</th></tr></thead><tbody>${items.map(f=>`<tr><td><div class="table-file"><div class="file-icon">${fileSymbol(f.name)}</div><div><div class="file-name">${esc(f.name)}</div><div class="file-sub">${esc(f.sender||'Device')}</div></div></div></td><td>${esc(fileKind({name:f.name}))}</td><td>${bytes(f.size)}</td><td>${timeText(f.receivedAt)}</td><td><button class="btn btn-secondary btn-sm" data-action="download-received" data-file="${f.id}">Save</button> <button class="btn btn-quiet btn-sm" data-action="preview-received" data-file="${f.id}">Preview</button> <button class="btn btn-quiet btn-sm" data-action="delete-received" data-file="${f.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`:empty('▤','No matching files','Received files will be organized here automatically. Try a different filter or start a transfer.')}</div></section>`;
-}
-
-function renderMedia() {
-  const media=state.received.filter(f=>['Images','Videos','Audio'].includes(fileKind({name:f.name})));
-  return `${pageHeading('MEDIA SHARING STUDIO','Media Studio','Find received photos, videos and audio. Original files are kept unchanged; preview and conversion support depends on the browser.',btn('go-send','＋ Share media','primary'))}
-    <div class="grid three">${stat('PHOTOS',media.filter(f=>fileKind({name:f.name})==='Images').length,'Received images','▧')}${stat('VIDEOS',media.filter(f=>fileKind({name:f.name})==='Videos').length,'Received videos','▶')}${stat('AUDIO',media.filter(f=>fileKind({name:f.name})==='Audio').length,'Received audio','♫')}</div>
-    <section class="panel" style="margin-top:14px"><div class="panel-head"><div><h3>Media library</h3><p>Local files received through SHARE ANYTHING</p></div></div><div class="panel-body">${media.length?`<div class="grid three">${media.map(f=>`<article class="feature-card"><div class="feature-icon">${fileSymbol(f.name)}</div><h4 title="${esc(f.name)}">${esc(f.name)}</h4><p>${bytes(f.size)} · ${timeText(f.receivedAt)}</p><div class="divider"></div><button class="btn btn-secondary btn-sm" data-action="preview-received" data-file="${f.id}">Preview</button> <button class="btn btn-quiet btn-sm" data-action="download-received" data-file="${f.id}">Save original</button></article>`).join('')}</div>`:empty('▧','Your media studio is empty','Receive photos, videos or audio files to see them organized here.')}</div></section>
-    <div class="notice" style="margin-top:14px"><span class="notice-icon">◈</span><div>Original media is transferred byte-for-byte. Compression, resizing and format conversion are not performed automatically.</div></div>`;
-}
-
-function renderDownloads() {
-  const completed=state.received;
-  return `${pageHeading('DOWNLOAD MANAGEMENT','Download Center','Track and save the files you have received. Browser download dialogs and destination folders are controlled by your operating system.',btn('go-files','Open file manager','secondary'))}
-    <div class="grid four">${stat('COMPLETED',completed.length,'Received successfully','✓')}${stat('IN PROGRESS',[...state.activeTransfers.values()].length,'Live peer transfers','⇄')}${stat('FAILED',state.history.filter(x=>x.status==='Failed').length,'Recorded locally','!')}${stat('TOTAL SIZE',bytes(completed.reduce((n,f)=>n+f.size,0)),'Received library','⇩')}</div>
-    <section class="panel" style="margin-top:14px"><div class="panel-head"><div><h3>Completed downloads</h3><p>Files ready to save to a visible folder</p></div><span class="pill good">${completed.length} READY</span></div><div class="panel-body">${completed.length?`<div class="file-list">${completed.map(f=>`<div class="file-row"><div class="file-icon">${fileSymbol(f.name)}</div><div class="file-meta"><strong>${esc(f.name)}</strong><small>${bytes(f.size)} · ${timeText(f.receivedAt)}</small></div><button class="btn btn-primary btn-sm" data-action="download-received" data-file="${f.id}">Download</button></div>`).join('')}</div>`:empty('⇩','No completed downloads','Accepted transfers will appear here.')}</div></section>`;
-}
-
-function renderGroups() {
-  const peers=onlinePeers();
-  return `${pageHeading('MULTI-DEVICE NETWORK','Group sharing','A temporary room can host several approved participants. Send the same package to one or more connected devices.',btn('create-room','＋ Create group room','primary'))}
-    <div class="grid two"><div class="grid" style="gap:14px">${panel('Current sharing room',state.roomCode?`<div class="page-kicker">ROOM ID</div><div class="room-code">${esc(state.roomCode)}</div><p class="tiny-text" style="text-align:center">${peers.length+1} active participant(s) including this device</p><div class="heading-actions" style="justify-content:center">${btn('copy-invite','Copy invitation','secondary')}${btn('go-connect','Manage pairing','quiet')}</div>`:empty('◎','No group room','Create a room, then invite participants with the QR or six-character code.',btn('create-room','Create room','primary')),'One temporary room at a time')}${panel('Participants',deviceListMarkup(),`${peers.length} peer(s) connected`)}</div>
-    <div class="grid" style="gap:14px">${panel('Distribution modes',`<div class="feature-card"><div class="feature-icon">↗</div><h4>One-to-many</h4><p>Choose several online recipients on the Send page. Each transfer is delivered directly to that peer.</p></div><div class="feature-card" style="margin-top:9px"><div class="feature-icon">⇄</div><h4>Many-to-many</h4><p>Every participant can select files and send to the other connected participants, subject to approval.</p></div><div class="feature-card" style="margin-top:9px"><div class="feature-icon">◎</div><h4>Room permissions</h4><p>The room owner approves new participants. Closing the room ends its temporary membership session.</p></div>`,'Designed for small group rooms')}${panel('Group activity',state.history.filter(x=>x.type==='Sent'||x.type==='Received').slice(0,5).map(x=>`<div class="toggle-row"><div class="toggle-copy"><strong>${esc(x.type)} · ${esc(x.detail)}</strong><small>${timeText(x.at)}</small></div><span class="pill">${esc(x.status)}</span></div>`).join('')||empty('◷','No group activity','Group transfers will be listed in activity history.'),'Recent transfers')}</div></div>`;
-}
-
-function renderContent() {
-  return `${pageHeading('CROSS-DEVICE CONTENT','Clipboard & Content','Send text, links, notes and small snippets to connected devices. Clipboard reading is manual and requires a user action.',btn('go-connect','⌁ Connect device','secondary'))}
-    <div class="grid two"><section class="panel"><div class="panel-head"><div><h3>Send text or link</h3><p>Share up to 32 KB of text content per message</p></div><span class="pill">USER-INITIATED</span></div><div class="panel-body"><div class="field"><label>CONTENT TYPE</label><select id="contentKind"><option>Text</option><option>Website link</option><option>Note</option><option>Code snippet</option><option>QR content</option></select></div><div class="field" style="margin-top:12px"><label>MESSAGE</label><textarea id="contentText" rows="7" placeholder="Write or paste content you want to share…" maxlength="32000"></textarea></div><div class="tiny-text" style="margin:7px 0 13px">Content is transmitted only after you press Send. Clipboard is never monitored.</div><button class="btn btn-primary" data-action="send-text">Send to connected devices ↗</button></div></section>
-    <div class="grid" style="gap:14px">${panel('Quick content actions',`<div class="heading-actions"><button class="btn btn-secondary btn-sm" data-action="paste-clipboard">Paste from clipboard</button><button class="btn btn-quiet btn-sm" data-action="share-location">Share my location</button><button class="btn btn-quiet btn-sm" data-action="copy-content">Copy message</button></div><div class="divider"></div><div class="panel-tag">QR CONTENT STUDIO</div><p class="tiny-text">Generate a QR from the text or URL in the message field. Creating a QR does not send it to anyone.</p><div class="qr-wrap" style="width:160px;height:160px"><canvas id="contentQR" width="140" height="140"></canvas></div><div class="heading-actions" style="justify-content:center">${btn('generate-content-qr','Generate QR','secondary','class="btn btn-secondary btn-sm"')}${btn('download-content-qr','Download PNG','quiet','class="btn btn-quiet btn-sm"')}</div>`,'All actions are user initiated')}${panel('Incoming shared text',`<div id="incomingTextList">${empty('⌑','No text received','Messages from connected peers appear here when shared.')}</div>`,'Text received in this session')}</div></div>`;
-}
-
-function renderContacts() {
-  return `${pageHeading('CONTACT SHARING','Contacts','Share contact cards as VCF files. The website does not read your address book automatically.',btn('browse-files','＋ Select VCF file','primary'))}
-    <div class="grid two"><div class="panel"><div class="panel-head"><div><h3>Send a contact card</h3><p>Create a vCard by entering details yourself</p></div></div><div class="panel-body"><div class="form-stack"><div class="field"><label>FULL NAME</label><input id="contactFullName" placeholder="Contact name"></div><div class="field"><label>PHONE</label><input id="contactPhone" inputmode="tel" placeholder="+91 …"></div><div class="field"><label>EMAIL</label><input id="contactEmail" type="email" placeholder="name@example.com"></div><div class="field"><label>ORGANIZATION</label><input id="contactOrg" placeholder="Optional"></div><button class="btn btn-primary" data-action="send-contact">Create & send contact card ↗</button></div></div></div>
-    <div class="grid" style="gap:14px">${panel('Import / export',`<div class="feature-card"><div class="feature-icon">♙</div><h4>VCF contact files</h4><p>Receive .vcf files as ordinary attachments, then open them with your device's contacts app to review and import.</p><div style="margin-top:10px">${btn('browse-files','Choose VCF file','secondary')}</div></div>`,'Standards-based contact interchange')}${panel('Privacy',`<div class="notice"><span class="notice-icon">⬡</span><div>Contacts are sensitive personal data. Share only the entries you select. There is no full-address-book import, background scanning or automatic contact upload.</div></div>`,'You stay in control')}</div></div>`;
-}
-
-function renderHistory() {
-  const list=state.history.filter(x=>!state.search||`${x.type} ${x.detail} ${x.status}`.toLowerCase().includes(state.search.toLowerCase()));
-  return `${pageHeading('ACTIVITY CENTER','Transfer history','A local record of pairing and transfer events. File contents and private data are not written into the activity log.',btn('export-history','↓ Export activity','secondary'))}
-    <section class="panel"><div class="panel-head"><div><h3>Activity log</h3><p>${state.history.length} event(s) stored on this browser</p></div><button class="btn btn-danger btn-sm" data-action="clear-history">Clear history</button></div><div class="panel-body"><div class="search-row"><input class="search-input" id="historySearch" placeholder="Search activity…" value="${esc(state.search)}"><button class="btn btn-secondary btn-sm" data-action="history-filter">Reset</button></div>${list.length?`<div class="table-wrap"><table class="data-table"><thead><tr><th>EVENT</th><th>DETAIL</th><th>STATUS</th><th>DATE</th></tr></thead><tbody>${list.map(x=>`<tr><td>${esc(x.type)}</td><td>${esc(x.detail)}</td><td><span class="pill ${x.status==='Failed'?'bad':'good'}">${esc(x.status)}</span></td><td>${timeText(x.at)}</td></tr>`).join('')}</tbody></table></div>`:empty('◷','No activity found','Your local activity log will appear here.')}</div></section>`;
-}
-
-function renderDevices() {
-  const peers=onlinePeers();
-  return `${pageHeading('DEVICE MANAGEMENT','Your devices','Manage active peer connections and your local trusted-device labels.',btn('go-connect','＋ Pair another device','primary'))}
-    <div class="grid two"><div class="panel"><div class="panel-head"><div><h3>Active devices</h3><p>Devices connected in this temporary room</p></div><span class="pill good">${peers.length} ONLINE</span></div><div class="panel-body">${peers.length?peers.map(p=>`<div class="peer-card"><div class="peer-avatar">▣</div><div class="peer-copy"><strong>${esc(p.name)}</strong><small>Connected · ${p.dc?.readyState||'connecting'}</small></div><button class="btn btn-quiet btn-sm" data-action="trust-peer" data-peer="${p.id}">${state.trusted.includes(p.id)?'Trusted':'Trust'}</button><button class="btn btn-danger btn-sm" data-action="disconnect-peer" data-peer="${p.id}">End</button></div>`).join(''):empty('▣','No active devices','Pair with another browser to show its live device card.')}</div></div>
-    <div class="grid" style="gap:14px">${panel('Trusted device labels',state.trusted.length?state.trusted.map(id=>`<div class="toggle-row"><div class="toggle-copy"><strong>${esc(state.peers.get(id)?.name||id.slice(0,8))}</strong><small>Remembered on this browser only</small></div><button class="btn btn-quiet btn-sm" data-action="untrust-peer" data-peer="${id}">Remove</button></div>`).join(''):empty('⬡','No trusted labels','You can locally mark active devices as trusted. Approval is still required for incoming transfers.'),'Not a global identity system')}${panel('Device profile',`<div class="toggle-row"><div class="toggle-copy"><strong>Device nickname</strong><small>${esc(state.deviceName)}</small></div><button class="btn btn-secondary btn-sm" data-action="edit-device">Edit</button></div><div class="toggle-row"><div class="toggle-copy"><strong>Platform</strong><small>${esc(navigator.platform||'Browser')} · ${esc(navigator.userAgent.includes('Android')?'Android':navigator.userAgent.includes('iPhone')?'iOS':'Web browser')}</small></div></div><div class="toggle-row"><div class="toggle-copy"><strong>Session ID</strong><small class="mono">${state.deviceId?esc(state.deviceId.slice(0,16)):'Not connected'}</small></div></div>`,'Browser session identity')}</div></div>`;
-}
-
-function renderSecurity() {
-  return `${pageHeading('SECURITY & PRIVACY','Security center','Review how pairing, transfer encryption, file handling and browser storage work.',btn('go-connect','Review connections','secondary'))}
-    <div class="grid two"><div class="grid" style="gap:14px">${panel('Session protection',`<div class="toggle-row"><div class="toggle-copy"><strong>HTTPS / secure WebSocket</strong><small>Required for production, secure context APIs and public use.</small></div><span class="pill ${location.protocol==='https:'||location.hostname==='localhost'?'good':'warn'}">${location.protocol==='https:'?'HTTPS':location.hostname==='localhost'?'LOCAL':'HTTP'}</span></div><div class="toggle-row"><div class="toggle-copy"><strong>WebRTC transport encryption</strong><small>DTLS protects DataChannel transport between peers.</small></div><span class="pill good">BUILT IN</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Pairing approval</strong><small>Room owner approves every participant.</small></div><span class="pill good">ON</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Incoming transfer approval</strong><small>Recipient accepts or rejects each transfer batch.</small></div><span class="pill good">ON</span></div>`,'Current safeguards')}${panel('File integrity',`<div class="feature-card"><div class="feature-icon">⬡</div><h4>SHA-256 chunk verification</h4><p>Every data chunk is hashed with SHA-256 by the sender and rechecked by the receiver before it is written. A mismatch fails the file transfer.</p><span class="pill good" style="margin-top:10px">ENABLED</span></div><div class="notice warn" style="margin-top:10px"><span class="notice-icon">⚠</span><div>Chunk verification detects corruption in transit. It does not scan files for malware, prove the sender's identity or establish that a file is safe to open.</div></div>`,'Integrity controls')}</div>
-    <div class="grid" style="gap:14px">${panel('Privacy rules',`<div class="toggle-row"><div class="toggle-copy"><strong>No automatic file access</strong><small>The file picker opens only after you choose it.</small></div><span class="pill good">ON</span></div><div class="toggle-row"><div class="toggle-copy"><strong>No silent background transfers</strong><small>Incoming batches require explicit approval.</small></div><span class="pill good">ON</span></div><div class="toggle-row"><div class="toggle-copy"><strong>No file storage on signaling server</strong><small>Signaling relays session setup only; TURN may relay bytes if configured.</small></div><span class="pill good">DEFAULT</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Local activity history</strong><small>Clear it at any time in History.</small></div><span class="pill">${state.history.length} EVENTS</span></div>`,'What the app does not do')}${panel('Known security boundaries',`<ul style="padding-left:17px;color:var(--muted);font-size:9px;line-height:1.9;margin:0"><li>WebRTC encrypts transport, but this app does not implement an independent end-to-end identity key system.</li><li>Do not use public room codes as a substitute for verifying who is joining.</li><li>Received files may be dangerous. The app does not currently run antivirus scanning.</li><li>Browser storage can be cleared by the user, browser settings or storage pressure.</li><li>TURN relay operators may observe traffic metadata; configure a trusted provider.</li></ul>`,'Read before public deployment')}</div></div>`;
-}
-
-function renderInstall() {
-  const installed=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  return `${pageHeading('DEVICE APPLICATIONS','Install SHARE ANYTHING','Use the web app on mobile and desktop today. Native companions are separate builds and are not generated by the website.',state.installPrompt?btn('install-pwa','↓ Install this app','primary'): '')}
-    <div class="grid three"><article class="feature-card"><div class="feature-icon">▧</div><h4>Progressive Web App</h4><p>Install this website on supported browsers and launch it from your home screen or app menu.</p><div style="margin-top:13px"><span class="pill ${installed?'good':'warn'}">${installed?'INSTALLED':'BROWSER-DEPENDENT'}</span></div>${state.installPrompt?`<div style="margin-top:10px">${btn('install-pwa','Install PWA','primary')}</div>`:''}</article><article class="feature-card"><div class="feature-icon">▣</div><h4>Android companion</h4><p>Planned native integration: system share sheet, background transfer, installed-app export and local network discovery.</p><span class="pill warn" style="margin-top:13px">FUTURE NATIVE BUILD</span></article><article class="feature-card"><div class="feature-icon">▤</div><h4>Desktop companion</h4><p>Planned desktop integration: native file access, system tray, background operation and folder monitoring with consent.</p><span class="pill warn" style="margin-top:13px">FUTURE NATIVE BUILD</span></article></div>
-    <section class="panel" style="margin-top:14px"><div class="panel-head"><div><h3>Platform capability map</h3><p>Current browser release versus future native integration</p></div></div><div class="panel-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>CAPABILITY</th><th>WEB APP</th><th>NATIVE COMPANION</th></tr></thead><tbody>${[['QR / code pairing','Available','Available'],['Send & receive files','Available','Available'],['APK transfer','Available as file','Available with OS rules'],['Folder selection','Supported browsers','Native picker'],['Large-file streaming','Browser-dependent','More control'],['Background transfers','Limited','Better support'],['Bluetooth / nearby discovery','Restricted','Platform-dependent'],['Installed app export','Not available','Android APIs + permissions'],['Unrestricted file explorer','Not available','Still OS-restricted']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div></section>
-    <div class="notice warn" style="margin-top:14px"><span class="notice-icon">ⓘ</span><div>No Android APK or desktop installer is included in this web package. Those require separate native projects, builds, signing and platform testing.</div></div>`;
-}
-
-function renderSettings() {
-  const s=state.settings;
-  return `${pageHeading('PREFERENCES','Settings','Customize the local interface and sharing defaults.',btn('edit-device','Change device name','secondary'))}
-    <div class="grid two"><div class="grid" style="gap:14px">${panel('General',`<div class="toggle-row"><div class="toggle-copy"><strong>Device nickname</strong><small>${esc(state.deviceName)}</small></div><button class="btn btn-secondary btn-sm" data-action="edit-device">Edit</button></div><div class="toggle-row"><div class="toggle-copy"><strong>Default theme</strong><small>Choose light or dark mode.</small></div><div class="segmented"><button data-action="set-theme-dark" class="${state.theme==='dark'?'active':''}">Dark</button><button data-action="set-theme-light" class="${state.theme==='light'?'active':''}">Light</button></div></div><div class="toggle-row"><div class="toggle-copy"><strong>Reduced motion</strong><small>Respect the system motion preference in this release.</small></div><span class="pill">SYSTEM</span></div>`,'Appearance & device identity')}${panel('Transfer preferences',`<div class="toggle-row"><div class="toggle-copy"><strong>Chunk size</strong><small>Adaptive to the negotiated WebRTC message limit, up to 256 KiB.</small></div><span class="pill">256 KiB</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Integrity verification</strong><small>Verify every received chunk with SHA-256.</small></div><span class="pill good">ON</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Automatic file compression</strong><small>Never modify original content automatically.</small></div><span class="pill good">OFF</span></div><div class="toggle-row"><div class="toggle-copy"><strong>Incoming approval</strong><small>Ask before receiving every transfer.</small></div><span class="pill good">ON</span></div>`,'Reliability defaults')}
-    </div><div class="grid" style="gap:14px">${panel('Storage management',`<div class="toggle-row"><div class="toggle-copy"><strong>Received items</strong><small>${state.received.length} files · ${bytes(state.received.reduce((n,f)=>n+f.size,0))}</small></div><button class="btn btn-secondary btn-sm" data-action="go-files">Open</button></div><div class="toggle-row"><div class="toggle-copy"><strong>Local history</strong><small>${state.history.length} event records</small></div><button class="btn btn-quiet btn-sm" data-action="clear-history">Clear</button></div><div class="toggle-row"><div class="toggle-copy"><strong>Trusted device labels</strong><small>${state.trusted.length} stored on this browser</small></div><button class="btn btn-quiet btn-sm" data-action="clear-trusted">Clear</button></div><button class="btn btn-danger" data-action="clear-local-data" style="width:100%;margin-top:13px">Clear local app data</button>`,'Manage your browser data')}${panel('Network',`<div class="toggle-row"><div class="toggle-copy"><strong>Signaling endpoint</strong><small class="mono">${window.SHARE_ANYTHING_SIGNAL_URL || `${location.protocol==='https:'?'wss':'ws'}://${location.host}/signal`}</small></div><span class="pill ${state.socketReady?'good':'warn'}">${state.socketReady?'ONLINE':'OFFLINE'}</span></div><div class="toggle-row"><div class="toggle-copy"><strong>STUN</strong><small>Google public STUN is used for ICE candidate discovery.</small></div><span class="pill">CONFIGURED</span></div><div class="toggle-row"><div class="toggle-copy"><strong>TURN</strong><small>Requires operator credentials in server environment.</small></div><span class="pill warn">OPTIONAL</span></div>`,'Connection options')}</div></div>`;
-}
-
-function renderPage() {
-  const root=$('#pageRoot');
-  if(state.page==='content')state.contentQRReady=false;
-  const renderers={dashboard:renderDashboard,connect:renderConnect,send:renderSend,receive:renderReceive,applications:renderApplications,files:renderFiles,media:renderMedia,downloads:renderDownloads,groups:renderGroups,content:renderContent,contacts:renderContacts,history:renderHistory,devices:renderDevices,security:renderSecurity,install:renderInstall,settings:renderSettings};
-  root.innerHTML=(renderers[state.page]||renderDashboard)();
-  updateHeader();
-  if(state.page==='connect'&&state.roomCode) drawInviteQR();
-  if(state.page==='content') renderIncomingText();
-}
-
-/* Local storage: metadata in IndexedDB; file bodies in OPFS when supported. */
-async function initStorage() {
-  state.db=await new Promise((resolve,reject)=>{
-    const request=indexedDB.open('share-anything-local',1);
-    request.onupgradeneeded=()=>{const db=request.result; if(!db.objectStoreNames.contains('received'))db.createObjectStore('received',{keyPath:'id'});};
-    request.onsuccess=()=>resolve(request.result); request.onerror=()=>reject(request.error);
-  }).catch(err=>{console.warn('IndexedDB unavailable',err);return null;});
-  try { if(navigator.storage?.getDirectory) state.opfs=await navigator.storage.getDirectory(); } catch(err) { console.warn('OPFS unavailable',err); }
-  await refreshReceived();
-}
-function dbRequest(store,mode,operation) {
-  return new Promise((resolve,reject)=>{
-    if(!state.db){reject(new Error('Browser storage is not available.'));return;}
-    const tx=state.db.transaction(store,mode), req=operation(tx.objectStore(store));
-    req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
-  });
-}
-async function refreshReceived() {
-  if(!state.db){state.received=[];return;}
-  try { state.received=await dbRequest('received','readonly',s=>s.getAll()); state.received.sort((a,b)=>b.receivedAt-a.receivedAt); } catch { state.received=[]; }
-}
-function safeFileName(name) { return String(name||'file').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/^\.+/,'_').slice(0,180)||'file'; }
-async function createReceiveWriter(meta) {
-  const id=randomId();
-  if(state.opfs){
-    try {
-      const dir=await state.opfs.getDirectoryHandle('received',{create:true});
-      const handle=await dir.getFileHandle(`${id}_${safeFileName(meta.name)}`,{create:true});
-      const writable=await handle.createWritable({keepExistingData:false});
-      return {id,storage:'opfs',writer:writable,opfsName:`${id}_${safeFileName(meta.name)}`,meta,chunks:null};
-    } catch(err) { console.warn('OPFS write unavailable; using browser storage fallback',err); }
-  }
-  return {id,storage:'blob',writer:null,parts:[],meta};
-}
-async function writeReceivedChunk(current, chunk) {
-  if(current.writer) await current.writer.write(chunk); else current.parts.push(new Blob([chunk]));
-}
-async function finishReceiveWriter(current) {
-  if(current.writer) await current.writer.close();
-  const m=current.meta;
-  const record={id:current.id,name:safeFileName(m.name),size:m.size,type:m.type||'application/octet-stream',sender:m.sender||'Connected device',receivedAt:Date.now(),storage:current.storage,opfsName:current.opfsName||null,relativePath:m.relativePath||'',blob:current.storage==='blob'?new Blob(current.parts,{type:m.type||'application/octet-stream'}):null};
-  await dbRequest('received','readwrite',s=>s.put(record));
-  await refreshReceived();
-  recordActivity('Received',record.name,'Complete');
-  return record;
-}
-async function abortReceiveWriter(current) {
-  try { if(current?.writer) await current.writer.abort(); } catch {}
-  if(current?.storage==='opfs'&&current.opfsName&&state.opfs){try{const dir=await state.opfs.getDirectoryHandle('received');await dir.removeEntry(current.opfsName);}catch{}}
-}
-async function readReceivedFile(record) {
-  if(record.blob) return record.blob;
-  if(record.storage==='opfs'&&state.opfs&&record.opfsName){
-    const dir=await state.opfs.getDirectoryHandle('received'); const handle=await dir.getFileHandle(record.opfsName); return handle.getFile();
-  }
-  throw new Error('This file is no longer available in local storage.');
-}
-async function downloadReceived(id) {
-  const record=state.received.find(f=>f.id===id); if(!record){toast('Received file not found.','error');return;}
-  try { const file=await readReceivedFile(record); const url=URL.createObjectURL(file); const a=document.createElement('a'); a.href=url; a.download=safeFileName(record.name); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30_000); toast('Download started: '+record.name,'success'); }
-  catch(err){toast(err.message||'Could not read the stored file.','error');}
-}
-async function deleteReceived(id) {
-  const record=state.received.find(f=>f.id===id); if(!record)return;
-  try {
-    if(record.storage==='opfs'&&state.opfs&&record.opfsName){const dir=await state.opfs.getDirectoryHandle('received');await dir.removeEntry(record.opfsName).catch(()=>{});}
-    await dbRequest('received','readwrite',s=>s.delete(id)); await refreshReceived(); recordActivity('Deleted',record.name,'Complete'); renderPage(); toast('Removed from this browser library.','success');
-  } catch(err){toast(err.message||'Could not remove this file.','error');}
-}
-
-/* Signaling and peer-to-peer setup. Only signaling metadata is sent through this server. */
-function connectSocket(intent=null) {
-  if(state.ws?.readyState===WebSocket.OPEN){ if(intent) performSocketIntent(intent); return; }
-  if(state.ws?.readyState===WebSocket.CONNECTING){state.socketIntent=intent||state.socketIntent;return;}
-  state.socketIntent=intent;
-  const scheme=location.protocol==='https:'?'wss:':'ws:';
-  const configuredSignalUrl = window.SHARE_ANYTHING_SIGNAL_URL;
-  const wsUrl = configuredSignalUrl && !configuredSignalUrl.includes('YOUR-RENDER-SERVICE') ? configuredSignalUrl : `${scheme}//${location.host}/signal`;
-  const ws=new WebSocket(wsUrl); state.ws=ws;
-  ws.addEventListener('open',()=>{state.socketReady=true;updateHeader(); if(state.socketIntent){const i=state.socketIntent;state.socketIntent=null;performSocketIntent(i);} else toast('Signaling service connected.','success');});
-  ws.addEventListener('message',event=>{let message;try{message=JSON.parse(event.data);}catch{return;}handleSignalMessage(message);});
-  ws.addEventListener('close',()=>{state.socketReady=false;updateHeader(); if(state.roomCode) toast('Signaling connection closed. Current peer data channels may stop working.','error'); state.ws=null;});
-  ws.addEventListener('error',()=>{state.socketReady=false;updateHeader();toast('Could not reach the signaling service. Check the server and reload.','error');});
-}
-function sendSignal(payload) { if(state.ws?.readyState===WebSocket.OPEN) state.ws.send(JSON.stringify(payload)); else toast('Signaling connection is offline.','error'); }
-function performSocketIntent(intent) {
-  if(intent.type==='create') sendSignal({type:'create-room',deviceName:state.deviceName});
-  if(intent.type==='join') sendSignal({type:'join-room',code:intent.code,deviceName:state.deviceName,deviceInfo:{platform:navigator.platform,userAgent:navigator.userAgent.slice(0,110)}});
-}
-function createRoom() { if(state.roomCode){toast('You already have an active room. Close it first or share the existing invitation.','info');setPage('connect');return;} connectSocket({type:'create'}); setPage('connect'); }
-function joinRoom(code) {
-  const clean=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
-  if(clean.length!==6){toast('Enter the complete six-character room code.','error');return;}
-  if(state.roomCode){toast('Leave your current room before joining another.','error');return;}
-  connectSocket({type:'join',code:clean}); setPage('connect');
-}
-function leaveRoom() {
-  if(state.ws?.readyState===WebSocket.OPEN) sendSignal({type:'leave-room'});
-  closeAllPeers(); state.roomCode=null; state.hostId=null; state.pendingJoins.clear(); state.incoming.clear(); updateHeader(); renderPage(); toast('You left the sharing room.','success');
-}
-function closeAllPeers() { for(const p of state.peers.values()){try{p.dc?.close();p.pc?.close();}catch{}} state.peers.clear(); }
-function handleSignalMessage(msg) {
-  switch(msg.type){
-    case 'hello':
-      state.deviceId=msg.deviceId;
-      if(Array.isArray(msg.iceServers)&&msg.iceServers.length) state.iceServers=msg.iceServers;
-      updateHeader(); break;
-    case 'room-created':
-      state.roomCode=msg.code; state.hostId=msg.hostId; recordActivity('Room created',msg.code,'Complete'); toast(`Room ${msg.code} created. Share the code or QR invitation.`,'success'); renderPage(); break;
-    case 'join-pending': toast(`Request sent for room ${msg.code}. Waiting for owner approval.`,'info'); break;
-    case 'join-request':
-      state.pendingJoins.set(msg.requestId,{name:msg.peerName||'Unknown device',id:msg.peerId,deviceInfo:msg.deviceInfo||{}});
-      if(state.page==='connect') renderPage(); else toast(`${msg.peerName||'A device'} is requesting to join your room.`,'info'); updateHeader(); break;
-    case 'join-request-removed': state.pendingJoins.delete(msg.requestId); if(state.page==='connect')renderPage(); break;
-    case 'join-approved':
-      state.roomCode=msg.code; state.hostId=msg.hostId; toast('The room owner approved your connection.','success'); recordActivity('Joined room',msg.code,'Complete');
-      (msg.peers||[]).forEach(p=>ensurePeer(p.id,p.name)); renderPage(); break;
-    case 'join-denied': toast(msg.message||'The room owner declined the request.','error'); break;
-    case 'join-failed': toast(msg.message||'Could not join the room.','error'); break;
-    case 'peer-joined': ensurePeer(msg.peer.id,msg.peer.name); toast(`${msg.peer.name} joined the room.`,'success'); if(state.page==='connect'||state.page==='devices'||state.page==='groups')renderPage(); break;
-    case 'peer-left': {
-      const peer=state.peers.get(msg.peerId); if(peer){try{peer.pc?.close();}catch{} state.peers.delete(msg.peerId);}
-      state.incoming.delete(msg.peerId); toast(`${msg.peerName||'A device'} disconnected.`,'info'); updateHeader(); if(['connect','devices','groups','send'].includes(state.page))renderPage(); break;
-    }
-    case 'signal': handlePeerSignal(msg.from,msg.fromName,msg.payload); break;
-    case 'room-closed': closeAllPeers(); state.roomCode=null; state.hostId=null; toast(msg.reason||'The room has closed.','error'); renderPage(); break;
-    case 'left-room': break;
-    case 'error': toast(msg.message||'Signaling error.','error'); break;
-    case 'pong': break;
-  }
-}
-function ensurePeer(id,name='Device') {
-  if(!id||id===state.deviceId)return state.peers.get(id);
-  let peer=state.peers.get(id); if(peer){if(name)peer.name=name;return peer;}
-  peer={id,name,pc:new RTCPeerConnection({iceServers:state.iceServers}),dc:null,receiveChain:Promise.resolve(),currentIncoming:null,expectedChunk:null,pendingCandidates:[]};
-  state.peers.set(id,peer);
-  peer.pc.onicecandidate=event=>{if(event.candidate)sendSignal({type:'signal',target:id,payload:{kind:'candidate',candidate:event.candidate}});};
-  peer.pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(peer.pc.connectionState)){if(peer.dc?.readyState!=='open'){toast(`Connection to ${peer.name} was interrupted.`,'error');}}};
-  peer.pc.ondatachannel=event=>setupDataChannel(peer,event.channel);
-  const initiator=String(state.deviceId||'').localeCompare(String(id))<0;
-  if(initiator){
-    const dc=peer.pc.createDataChannel('share-anything',{ordered:true}); setupDataChannel(peer,dc);
-    peer.pc.createOffer().then(offer=>peer.pc.setLocalDescription(offer)).then(()=>sendSignal({type:'signal',target:id,payload:{kind:'offer',description:peer.pc.localDescription}})).catch(err=>toast('Could not create peer connection: '+err.message,'error'));
-  }
-  updateHeader(); return peer;
-}
-async function handlePeerSignal(from,fromName,payload) {
-  const peer=ensurePeer(from,fromName);
-  try {
-    if(payload.kind==='offer'){
-      await peer.pc.setRemoteDescription(payload.description);
-      for(const candidate of peer.pendingCandidates.splice(0)){try{await peer.pc.addIceCandidate(candidate);}catch{}}
-      const answer=await peer.pc.createAnswer(); await peer.pc.setLocalDescription(answer);
-      sendSignal({type:'signal',target:from,payload:{kind:'answer',description:peer.pc.localDescription}});
-    } else if(payload.kind==='answer') { await peer.pc.setRemoteDescription(payload.description); for(const candidate of peer.pendingCandidates.splice(0)){try{await peer.pc.addIceCandidate(candidate);}catch{}} }
-    else if(payload.kind==='candidate'&&payload.candidate) { if(peer.pc.remoteDescription) await peer.pc.addIceCandidate(payload.candidate); else peer.pendingCandidates.push(payload.candidate); }
-  } catch(err){console.warn('Peer signaling error',err);toast('A device connection could not be negotiated.','error');}
-}
-function setupDataChannel(peer,dc) {
-  peer.dc=dc; dc.binaryType='arraybuffer'; dc.bufferedAmountLowThreshold=512*1024;
-  dc.onopen=()=>{updateHeader();recordActivity('Device connected',peer.name,'Complete');toast(`${peer.name} is ready to share.`,'success');if(['connect','devices','groups','send'].includes(state.page))renderPage();};
-  dc.onclose=()=>{
-    for(const [id,info] of [...state.abortControllers.entries()])if(info.peerId===peer.id){info.controller.abort();state.abortControllers.delete(id);state.activeTransfers.delete(id);}
-    for(const [key,waiter] of [...state.transferWaiters.entries()])if(key.startsWith(`${peer.id}:`))waiter.reject(new Error(`${peer.name} disconnected.`));
-    if(peer.currentIncoming){abortReceiveWriter(peer.currentIncoming);state.activeTransfers.delete(peer.currentIncoming.transferId);peer.currentIncoming=null;toast(`${peer.name} disconnected before the file finished. The incomplete file was discarded.`,'error');}
-    updateHeader();if(['connect','devices','groups','send','receive'].includes(state.page))renderPage();
-  };
-  dc.onerror=()=>toast(`Data channel error with ${peer.name}.`,'error');
-  dc.onmessage=event=>{peer.receiveChain=peer.receiveChain.then(()=>handleDataMessage(peer,event.data)).catch(err=>{console.error(err);if(peer.currentIncoming){peer.currentIncoming.failed=true;peer.currentIncoming.failureReason=err.message||'Could not write the received data.';}toast('A received transfer could not be processed: '+err.message,'error');});};
-}
-function sendPeerMessage(peer,message) {
-  if(peer?.dc?.readyState!=='open') throw new Error('Device is not connected.');
-  peer.dc.send(JSON.stringify(message));
-}
-function waiterKey(peerId,key){return `${peerId}:${key}`;}
-function waitForPeer(peerId,key,timeout=120000) {
-  const id=waiterKey(peerId,key);
-  return new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>{state.transferWaiters.delete(id);reject(new Error('The other device did not respond in time.'));},timeout);
-    state.transferWaiters.set(id,{resolve:value=>{clearTimeout(timer);state.transferWaiters.delete(id);resolve(value);},reject:error=>{clearTimeout(timer);state.transferWaiters.delete(id);reject(error);}});
-  });
-}
-function settleWaiter(peerId,key,value) { const waiter=state.transferWaiters.get(waiterKey(peerId,key)); if(waiter)waiter.resolve(value); }
-async function waitForBuffer(dc) {
-  if(dc.bufferedAmount<1024*1024)return;
-  await new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>{dc.removeEventListener('bufferedamountlow',done);reject(new Error('Transfer channel is backlogged.'));},30000);
-    const done=()=>{clearTimeout(timer);resolve();}; dc.addEventListener('bufferedamountlow',done,{once:true});
-  });
-}
-async function sha256Hex(buffer) {
-  const digest=await crypto.subtle.digest('SHA-256',buffer);
-  return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
-}
-async function handleDataMessage(peer,data) {
-  if(typeof data!=='string'){
-    const current=peer.currentIncoming; const expected=peer.expectedChunk;
-    if(!current||!expected)throw new Error('Unexpected binary chunk.');
-    const buffer=data instanceof Blob?await data.arrayBuffer():data;
-    const actual=await sha256Hex(buffer);
-    if(actual!==expected.hash||buffer.byteLength!==expected.size){current.failed=true;current.failureReason=`Integrity check failed for ${current.meta.name}.`;peer.expectedChunk=null;return;}
-    if(current.failed){peer.expectedChunk=null;return;}
-    await writeReceivedChunk(current,buffer); current.received+=buffer.byteLength; current.chunkCount++;
-    const live=state.activeTransfers.get(current.transferId); if(live){live.done+=buffer.byteLength;}
-    peer.expectedChunk=null; if(state.page==='receive')renderPage(); return;
-  }
-  let msg; try{msg=JSON.parse(data);}catch{return;}
-  if(msg.type==='batch-offer'){
-    state.incoming.set(peer.id,{transferId:msg.transferId,peerName:peer.name,files:msg.files||[],totalSize:msg.totalSize||0,createdAt:Date.now()});
-    updateHeader(); if(state.page==='receive')renderPage(); else toast(`${peer.name} sent an incoming file request.`,'info'); recordActivity('Incoming request',`${msg.files?.length||0} file(s) from ${peer.name}`,'Pending');
-  } else if(msg.type==='batch-response'){
-    settleWaiter(peer.id,`batch-response:${msg.transferId}`,msg.accepted);
-  } else if(msg.type==='file-start'){
-    const meta={...msg.file,sender:peer.name}; const writer=await createReceiveWriter(meta);
-    peer.currentIncoming={...writer,meta,transferId:msg.transferId,received:0,chunkCount:0}; peer.expectedChunk=null;
-    const transfer=state.activeTransfers.get(msg.transferId); if(transfer)transfer.currentFile=meta.name;
-  } else if(msg.type==='chunk-meta'){
-    peer.expectedChunk={hash:msg.hash,size:msg.size,index:msg.index};
-  } else if(msg.type==='file-end'){
-    const current=peer.currentIncoming; if(!current||current.transferId!==msg.transferId)throw new Error('File state was lost.');
-    if(current.failed||current.received!==current.meta.size){await abortReceiveWriter(current);peer.currentIncoming=null;sendPeerMessage(peer,{type:'file-ack',transferId:msg.transferId,fileId:msg.fileId,ok:false,error:current.failureReason||'Received size does not match.'});return;}
-    try { const record=await finishReceiveWriter(current); peer.currentIncoming=null;
-      sendPeerMessage(peer,{type:'file-ack',transferId:msg.transferId,fileId:msg.fileId,ok:true,receivedId:record.id});
-      toast(`Received ${record.name}.`,'success');
-    } catch(err) { await abortReceiveWriter(current); peer.currentIncoming=null; sendPeerMessage(peer,{type:'file-ack',transferId:msg.transferId,fileId:msg.fileId,ok:false,error:err.message||'Could not save the received file.'}); }
-  } else if(msg.type==='file-ack'){
-    settleWaiter(peer.id,`file-ack:${msg.transferId}:${msg.fileId}`,msg);
-  } else if(msg.type==='batch-done'){
-    const transfer=state.activeTransfers.get(msg.transferId); if(transfer){transfer.status='Complete';transfer.done=transfer.total;state.activeTransfers.delete(msg.transferId);}
-    recordActivity('Received',`${msg.fileCount} file(s) from ${peer.name}`,'Complete'); toast(`Transfer from ${peer.name} completed.`,'success'); await refreshReceived(); if(['receive','files','downloads','applications','media'].includes(state.page))renderPage();
-  } else if(msg.type==='batch-failed'){
-    const transfer=state.activeTransfers.get(msg.transferId);if(transfer)state.activeTransfers.delete(msg.transferId);
-    state.incoming.delete(peer.id); updateHeader();
-    if(peer.currentIncoming?.transferId===msg.transferId){await abortReceiveWriter(peer.currentIncoming);peer.currentIncoming=null;}
-    toast(`Transfer from ${peer.name} failed: ${msg.reason||'Unknown error'}`,'error'); if(['receive','send'].includes(state.page))renderPage();
-  } else if(msg.type==='text-share'){
-    state.incomingTexts.unshift({id:randomId(),peerName:peer.name,kind:msg.kind||'Text',text:String(msg.text||''),at:Date.now()});
-    if(state.page==='content')renderIncomingText(); else toast(`Text received from ${peer.name}. Open Clipboard & Content to view it.`,'info');
-    recordActivity('Text received',`Content from ${peer.name}`,'Complete');
-  } else if(msg.type==='batch-cancel'){
-    const outgoing=state.abortControllers.get(msg.transferId);
-    if(outgoing){outgoing.controller.abort();for(const [key,waiter] of [...state.transferWaiters.entries()])if(key.startsWith(`${peer.id}:`)&&key.includes(msg.transferId))waiter.reject(new Error('Transfer cancelled by recipient.'));}
-    if(peer.currentIncoming?.transferId===msg.transferId){await abortReceiveWriter(peer.currentIncoming);peer.currentIncoming=null;}
-    if(state.incoming.get(peer.id)?.transferId===msg.transferId){state.incoming.delete(peer.id);updateHeader();}
-    state.activeTransfers.delete(msg.transferId); sendPeerMessage(peer,{type:'batch-cancelled',transferId:msg.transferId});
-    recordActivity('Transfer cancelled',`Transfer with ${peer.name}`,'Cancelled'); if(state.page==='receive'||state.page==='send')renderPage(); toast(`${peer.name} cancelled the transfer.`,'info');
-  } else if(msg.type==='batch-cancelled'){
-    state.activeTransfers.delete(msg.transferId); if(state.page==='receive'||state.page==='send')renderPage();
-  }
-}
-
-async function sendBatchToPeer(peer,files) {
-  if(peer.dc?.readyState!=='open') throw new Error(`${peer.name} is not connected.`);
-  const transferId=randomId(); const totalSize=files.reduce((n,f)=>n+f.size,0);
-  const controller=new AbortController(); state.abortControllers.set(transferId,{controller,peerId:peer.id,waitKey:`batch-response:${transferId}`});
-  try {
-    sendPeerMessage(peer,{type:'batch-offer',transferId,totalSize,files:files.map((f,i)=>({id:`${transferId}-${i}`,name:f.name,size:f.size,type:f.type||'application/octet-stream',relativePath:f.webkitRelativePath||f.relativePath||''}))});
-    const live={id:transferId,peerId:peer.id,label:`Sending to ${peer.name}`,direction:'out',status:'Waiting for approval',done:0,total:totalSize}; state.activeTransfers.set(transferId,live); renderPage();
-    const accepted=await waitForPeer(peer.id,`batch-response:${transferId}`,90_000);
-    if(controller.signal.aborted)throw new Error('Transfer cancelled.');
-    if(!accepted)throw new Error(`${peer.name} declined the incoming files.`);
-    live.status='Sending'; renderPage();
-    for(let i=0;i<files.length;i++){
-      if(controller.signal.aborted)throw new Error('Transfer cancelled.');
-      const file=files[i], fileId=`${transferId}-${i}`, negotiatedMax=Number(peer.pc?.sctp?.maxMessageSize||64*1024), chunkSize=Math.max(16*1024,Math.min(256*1024,negotiatedMax)), chunks=Math.ceil(file.size/chunkSize);
-      sendPeerMessage(peer,{type:'file-start',transferId,file:{id:fileId,name:file.name,size:file.size,type:file.type||'application/octet-stream',relativePath:file.webkitRelativePath||file.relativePath||'',chunkSize,chunks}});
-      for(let index=0;index<chunks;index++){
-        if(controller.signal.aborted)throw new Error('Transfer cancelled.');
-        const buffer=await file.slice(index*chunkSize,Math.min(file.size,(index+1)*chunkSize)).arrayBuffer();
-        const hash=await sha256Hex(buffer);
-        if(controller.signal.aborted)throw new Error('Transfer cancelled.');
-        await waitForBuffer(peer.dc);
-        sendPeerMessage(peer,{type:'chunk-meta',transferId,fileId,index,size:buffer.byteLength,hash});
-        await waitForBuffer(peer.dc); peer.dc.send(buffer); live.done+=buffer.byteLength;
-        if(index%3===0)renderPage();
-      }
-      sendPeerMessage(peer,{type:'file-end',transferId,fileId});
-      const ack=await waitForPeer(peer.id,`file-ack:${transferId}:${fileId}`,180_000);
-      if(controller.signal.aborted)throw new Error('Transfer cancelled.');
-      if(!ack.ok)throw new Error(ack.error||`Receiver could not verify ${file.name}.`);
-      recordActivity('Sent',`${file.name} to ${peer.name}`,'Complete');
-    }
-    sendPeerMessage(peer,{type:'batch-done',transferId,fileCount:files.length});
-    state.activeTransfers.delete(transferId); recordActivity('Sent',`${files.length} file(s) to ${peer.name}`,'Complete'); toast(`Sent ${files.length} file(s) to ${peer.name}.`,'success');
-  } catch(err) {
-    state.activeTransfers.delete(transferId); try{sendPeerMessage(peer,{type:'batch-failed',transferId,reason:err.message});}catch{} recordActivity('Sent',`Transfer to ${peer.name}: ${err.message}`,err.message==='Transfer cancelled.'?'Cancelled':'Failed'); throw err;
-  } finally { state.abortControllers.delete(transferId); }
-  renderPage();
-}
-
-function drawInviteQR() {
-  const canvas=$('#inviteQR'); if(!canvas)return;
-  const url=`${location.origin}${location.pathname}?room=${encodeURIComponent(state.roomCode)}`;
-  if(window.QRCode?.toCanvas){window.QRCode.toCanvas(canvas,url,{width:170,margin:1,color:{dark:'#07111c',light:'#ffffff'}},err=>{if(err)console.warn(err);});}
-  else { const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,170,170);ctx.fillStyle='#102033';ctx.font='11px sans-serif';ctx.fillText('QR library unavailable',12,85); }
-}
-function addFiles(fileList) {
-  const incoming=[...fileList];
-  const currentKeys=new Set(state.selectedFiles.map(f=>`${f.name}|${f.size}|${f.lastModified}`));
-  const added=incoming.filter(f=>!currentKeys.has(`${f.name}|${f.size}|${f.lastModified}`));
-  state.selectedFiles.push(...added);
-  if(added.length)toast(`${added.length} file(s) added to the send queue.`,'success');
-  renderPage();
-}
-function openModal(title,content,actions=[]) {
-  $('#modalTitle').textContent=title; $('#modalContent').innerHTML=content;
-  $('#modalActions').innerHTML=actions.map(a=>`<button class="btn btn-${a.kind||'secondary'}" data-modal-action="${a.id}">${a.label}</button>`).join('');
-  $('#modalBackdrop').hidden=false;
-}
-function closeModal(){ $('#modalBackdrop').hidden=true; if(state.previewUrl){URL.revokeObjectURL(state.previewUrl);state.previewUrl=null;state.previewId=null;} }
-function editDeviceName() {
-  openModal('Device nickname',`<div class="form-stack"><div class="field"><label>NAME SHOWN TO OTHER DEVICES</label><input id="newDeviceName" maxlength="36" value="${esc(state.deviceName)}" placeholder="My phone"></div><p class="tiny-text">This name is used only for the current browser. It is not a verified device identity.</p></div>`,[{id:'save-device-name',label:'Save name',kind:'primary'},{id:'cancel',label:'Cancel',kind:'quiet'}]);
-}
-async function startScanner() {
-  const area=$('#scannerArea');
-  if(!('BarcodeDetector' in window)){area.innerHTML=`<div class="notice warn"><span class="notice-icon">ⓘ</span><div>This browser does not expose the QR BarcodeDetector API. Enter the six-character pairing code manually in the Join a Session field.</div></div>`;toast('QR camera scanning is not supported by this browser. Use the code instead.','info');return;}
-  try {
-    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}); state.scannerStream=stream;
-    area.innerHTML=`<video class="video-scan" id="scannerVideo" autoplay playsinline muted></video><p class="tiny-text">Point the camera at a SHARE ANYTHING room invitation QR.</p><button class="btn btn-danger btn-sm" data-action="stop-scanner">Stop scanner</button>`;
-    const video=$('#scannerVideo');video.srcObject=stream;await video.play();
-    const detector=new BarcodeDetector({formats:['qr_code']});
-    const scan=async()=>{
-      if(!state.scannerStream||!video.isConnected)return;
-      try{const codes=await detector.detect(video);if(codes.length){const text=codes[0].rawValue;const url=new URL(text,location.href);const code=url.searchParams.get('room')||text.match(/[A-Z0-9]{6}/i)?.[0];stopScanner();if(code)joinRoom(code);else toast('The QR code is not a SHARE ANYTHING invitation.','error');return;}}catch{}
-      state.scannerFrame=requestAnimationFrame(scan);
-    }; scan();
-  } catch(err){toast('Camera permission was not granted or the camera is unavailable.','error');area.innerHTML=empty('▦','Camera unavailable','Check browser camera permission or join with the six-character room code.');}
-}
-function stopScanner() { if(state.scannerFrame)cancelAnimationFrame(state.scannerFrame);state.scannerFrame=null;if(state.scannerStream){state.scannerStream.getTracks().forEach(t=>t.stop());state.scannerStream=null;}if(state.page==='connect')renderPage(); }
-
-async function acceptTransfer(peerId) {
-  const req=state.incoming.get(peerId); const peer=state.peers.get(peerId);
-  if(!req||!peer?.dc||peer.dc.readyState!=='open'){toast('The sender is no longer connected.','error');state.incoming.delete(peerId);renderPage();return;}
-  sendPeerMessage(peer,{type:'batch-response',transferId:req.transferId,accepted:true});
-  state.incoming.delete(peerId);
-  state.activeTransfers.set(req.transferId,{id:req.transferId,peerId, label:`Receiving from ${peer.name}`,direction:'in',status:'Receiving',done:0,total:req.totalSize||0});
-  recordActivity('Receive accepted',`${req.files.length} file(s) from ${peer.name}`,'In progress');renderPage();toast('Transfer accepted. Receiving files…','success');
-}
-function rejectTransfer(peerId) {
-  const req=state.incoming.get(peerId);const peer=state.peers.get(peerId);
-  if(req&&peer?.dc?.readyState==='open')sendPeerMessage(peer,{type:'batch-response',transferId:req.transferId,accepted:false});
-  state.incoming.delete(peerId);updateHeader();renderPage();recordActivity('Receive rejected',`Request from ${peer?.name||'device'}`,'Rejected');toast('Incoming request rejected.','info');
-}
-async function sendSelected() {
-  const files=[...state.selectedFiles];if(!files.length){toast('Select files first.','error');return;}
-  const ids=$$('.recipient-check:checked').map(x=>x.value);if(!ids.length){toast('Select at least one destination device.','error');return;}
-  for(const id of ids){const peer=state.peers.get(id);if(!peer||peer.dc?.readyState!=='open'){toast('A selected device is no longer connected.','error');continue;}
-    try{await sendBatchToPeer(peer,files);}catch(err){toast(err.message||`Could not send to ${peer.name}.`,'error');}
-  }
-}
-async function sendTextContent() {
-  const text=$('#contentText')?.value?.trim();const kind=$('#contentKind')?.value||'Text';if(!text){toast('Enter some content first.','error');return;}if(text.length>32000){toast('Keep shared content under 32 KB.','error');return;}
-  const peers=onlinePeers();if(!peers.length){toast('Connect a device before sharing content.','error');return;}
-  for(const p of peers){sendPeerMessage(p,{type:'text-share',kind,text});}
-  recordActivity('Text sent',`${kind} to ${peers.length} device(s)`,'Complete');toast(`${kind} sent to ${peers.length} device(s).`,'success');$('#contentText').value='';
-}
-function renderIncomingText(){const host=$('#incomingTextList');if(!host)return;host.innerHTML=state.incomingTexts.length?state.incomingTexts.slice(0,12).map(x=>`<div class="file-row"><div class="file-icon">⌑</div><div class="file-meta"><strong>${esc(x.kind)} from ${esc(x.peerName)}</strong><small>${timeText(x.at)}</small><p style="font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)">${esc(x.text)}</p></div><button class="btn btn-secondary btn-sm" data-action="copy-incoming-text" data-text="${esc(x.text).replace(/"/g,'&quot;')}">Copy</button></div>`).join(''):empty('⌑','No text received','Messages from connected peers appear here when shared.');}
-async function previewReceived(id) {
-  const record=state.received.find(x=>x.id===id); if(!record){toast('File not found.','error');return;}
-  try {
-    const blob=await readReceivedFile(record); const url=URL.createObjectURL(blob); state.previewUrl=url; state.previewId=id;
-    const ext=(record.name.split('.').pop()||'').toLowerCase(); let preview='';
-    if(blob.type.startsWith('image/')||['jpg','jpeg','png','gif','webp','svg','bmp'].includes(ext)) preview=`<img src="${url}" alt="${esc(record.name)}" style="display:block;max-width:100%;max-height:60vh;margin:auto;border-radius:10px">`;
-    else if(blob.type.startsWith('video/')||['mp4','webm','mov','mkv'].includes(ext)) preview=`<video src="${url}" controls playsinline style="width:100%;max-height:55vh;background:#000;border-radius:10px"></video>`;
-    else if(blob.type.startsWith('audio/')||['mp3','wav','ogg','m4a','flac'].includes(ext)) preview=`<audio src="${url}" controls style="width:100%"></audio>`;
-    else if(ext==='pdf'||blob.type==='application/pdf') preview=`<iframe src="${url}" title="${esc(record.name)}" style="width:100%;height:58vh;border:0;border-radius:10px;background:white"></iframe>`;
-    else if(['txt','md','json','js','css','html','xml','csv','vcf'].includes(ext)&&record.size<1024*1024) preview=`<pre style="max-height:55vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#08111d;padding:14px;border-radius:10px;color:#dce8f5;font:10px 'DM Mono',monospace">${esc(await blob.text())}</pre>`;
-    else preview=`<div class="empty-state"><div class="empty-icon">${fileSymbol(record.name)}</div><strong>No inline preview for this file type</strong><p>The original file is stored unchanged. Save it and open it with a compatible application.</p></div>`;
-    openModal('File preview',`<div class="tiny-text" style="margin-bottom:12px">${esc(record.name)} · ${bytes(record.size)} · ${esc(record.type||'Unknown type')}</div>${preview}`,[{id:'download-preview',label:'Download original',kind:'primary'},{id:'cancel',label:'Close',kind:'quiet'}]);
-  } catch(err){toast(err.message||'Preview could not be opened.','error');}
-}
-function cancelTransfer(id) {
-  const live=state.activeTransfers.get(id); if(!live)return;
-  const info=state.abortControllers.get(id); if(info){info.controller.abort();for(const [key,waiter] of [...state.transferWaiters.entries()])if(key.startsWith(`${info.peerId}:`)&&key.includes(id))waiter.reject(new Error('Transfer cancelled.'));}
-  if(live.direction==='in'){
-    const peer=state.peers.get(live.peerId); if(peer?.dc?.readyState==='open')sendPeerMessage(peer,{type:'batch-cancel',transferId:id});
-    if(peer?.currentIncoming?.transferId===id){abortReceiveWriter(peer.currentIncoming);peer.currentIncoming=null;}
-  } else {
-    const peer=state.peers.get(live.peerId);if(peer?.dc?.readyState==='open')sendPeerMessage(peer,{type:'batch-cancel',transferId:id});
-  }
-  state.activeTransfers.delete(id);recordActivity('Transfer cancelled',live.label,'Cancelled');renderPage();toast('Transfer cancellation requested.','info');
-}
-
-async function pasteClipboard() {
-  if(!navigator.clipboard?.readText){toast('Clipboard reading is unavailable in this browser. Paste manually into the message box.','info');return;}
-  try{$('#contentText').value=await navigator.clipboard.readText();toast('Clipboard text pasted after your request.','success');}catch{toast('Clipboard permission was not granted.','error');}
-}
-function generateContentQR() {
-  const text=$('#contentText')?.value?.trim();if(!text){toast('Enter a text or URL before generating a QR.','error');return;}
-  const canvas=$('#contentQR');if(!canvas)return;
-  if(window.QRCode?.toCanvas){window.QRCode.toCanvas(canvas,text,{width:140,margin:1,color:{dark:'#07111c',light:'#ffffff'}},err=>{if(err)toast('Could not create the QR code.','error');else{state.contentQRReady=true;toast('QR code generated.','success');}});}
-  else toast('QR generator library is unavailable. The text can still be shared directly.','error');
-}
-function downloadContentQR() {
-  const canvas=$('#contentQR');if(!canvas||!state.contentQRReady){toast('Generate a QR code first.','error');return;}
-  canvas.toBlob(blob=>{if(!blob){toast('Generate a QR code first.','error');return;}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='share-anything-content-qr.png';a.click();URL.revokeObjectURL(url);toast('QR image saved.','success');});
-}
-function shareLocation() {
-  if(!navigator.geolocation){toast('Location sharing is not supported by this browser.','error');return;}
-  if(!onlinePeers().length){toast('Connect a device before sharing your location.','error');return;}
-  navigator.geolocation.getCurrentPosition(position=>{
-    const lat=position.coords.latitude.toFixed(6),lon=position.coords.longitude.toFixed(6);
-    const text=`My shared location: https://maps.google.com/?q=${lat},${lon}`;
-    for(const peer of onlinePeers())sendPeerMessage(peer,{type:'text-share',kind:'Location link',text});
-    recordActivity('Location shared',`Location link sent to ${onlinePeers().length} device(s)`,'Complete');toast('Location link shared with connected devices.','success');
-  },()=>toast('Location permission was denied or unavailable.','error'),{enableHighAccuracy:false,timeout:10000,maximumAge:30000});
-}
-
-function exportHistory() {
-  const blob=new Blob([JSON.stringify(state.history,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='share-anything-activity.json';a.click();URL.revokeObjectURL(url);toast('Activity report exported.','success');
-}
-function copyText(value) { navigator.clipboard?.writeText(value).then(()=>toast('Copied to clipboard.','success')).catch(()=>toast('Clipboard permission is unavailable.','error')); }
-function inviteLink() { return state.roomCode?`${location.origin}${location.pathname}?room=${encodeURIComponent(state.roomCode)}`:''; }
-function setTrusted(id,yes){state.trusted=yes?[...new Set([...state.trusted,id])]:state.trusted.filter(x=>x!==id);localStorage.setItem('sa-trusted',JSON.stringify(state.trusted));renderPage();}
-
-async function handleAction(action,element) {
-  switch(action){
-    case 'go-connect':setPage('connect');break;case 'go-send':setPage('send');break;case 'go-receive':setPage('receive');break;case 'go-files':setPage('files');break;case 'go-history':setPage('history');break;case 'go-devices':setPage('devices');break;
-    case 'create-room':createRoom();break;
-    case 'join-room':joinRoom($('#joinCodeInput')?.value||'');break;
-    case 'copy-invite':if(state.roomCode)copyText(inviteLink());else toast('Create a room first.','error');break;
-    case 'copy-code':if(state.roomCode)copyText(state.roomCode);break;
-    case 'start-scanner':startScanner();break;case 'stop-scanner':stopScanner();break;
-    case 'approve-join':sendSignal({type:'approve-join',requestId:element.dataset.request});break;
-    case 'deny-join':sendSignal({type:'deny-join',requestId:element.dataset.request});break;
-    case 'leave-room':leaveRoom();break;
-    case 'browse-files':$('#fileInput').accept='';$('#fileInput').click();break;
-    case 'browse-folders':$('#folderInput').click();break;
-    case 'browse-apks':$('#apkInput').click();break;
-    case 'browse-media':$('#fileInput').accept='image/*,video/*,audio/*';$('#fileInput').click();break;
-    case 'remove-selected':state.selectedFiles.splice(Number(element.dataset.index),1);renderPage();break;
-    case 'clear-selected':state.selectedFiles=[];renderPage();toast('Send queue cleared.','info');break;
-    case 'send-selected':await sendSelected();break;
-    case 'accept-transfer':await acceptTransfer(element.dataset.peer);break;
-    case 'reject-transfer':rejectTransfer(element.dataset.peer);break;
-    case 'download-received':await downloadReceived(element.dataset.file);break;
-    case 'delete-received':await deleteReceived(element.dataset.file);break;
-    case 'preview-received':await previewReceived(element.dataset.file);break;
-    case 'cancel-transfer':cancelTransfer(element.dataset.transfer);break;
-    case 'send-text':await sendTextContent();break;
-    case 'paste-clipboard':await pasteClipboard();break;
-    case 'generate-content-qr':generateContentQR();break;
-    case 'download-content-qr':downloadContentQR();break;
-    case 'copy-content':if($('#contentText')?.value)copyText($('#contentText').value);else toast('There is no text to copy.','info');break;
-    case 'share-location':shareLocation();break;
-    case 'send-contact':{
-      const name=$('#contactFullName')?.value.trim(),phone=$('#contactPhone')?.value.trim(),email=$('#contactEmail')?.value.trim(),org=$('#contactOrg')?.value.trim();
-      if(!name){toast('Enter the contact name.','error');break;}
-      const vcardText=value=>String(value||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
-      const safePhone=phone.replace(/[^0-9+(). -]/g,'');
-      const vcf=['BEGIN:VCARD','VERSION:3.0',`FN:${vcardText(name)}`,safePhone?`TEL;TYPE=CELL:${safePhone}`:'',email?`EMAIL:${vcardText(email)}`:'',org?`ORG:${vcardText(org)}`:'','END:VCARD'].filter(Boolean).join('\r\n');
-      const blob=new Blob([vcf],{type:'text/vcard'});const file=new File([blob],`${safeFileName(name)}.vcf`,{type:'text/vcard'});state.selectedFiles=[file];setPage('send');toast('Contact card created. Choose recipients and send it.','success');break;
-    }
-    case 'export-history':exportHistory();break;
-    case 'clear-history':state.history=[];localStorage.setItem('sa-history','[]');renderPage();toast('Local history cleared.','success');break;
-    case 'history-filter':state.search='';renderPage();break;
-    case 'disconnect-peer':{
-      const peer=state.peers.get(element.dataset.peer);if(peer){try{peer.dc?.close();peer.pc?.close();}catch{}state.peers.delete(element.dataset.peer);recordActivity('Device disconnected',peer.name,'Complete');updateHeader();renderPage();toast(`${peer.name} disconnected from this browser.`,'info');}break;
-    }
-    case 'trust-peer':setTrusted(element.dataset.peer,true);break;case 'untrust-peer':setTrusted(element.dataset.peer,false);break;
-    case 'clear-trusted':state.trusted=[];localStorage.setItem('sa-trusted','[]');renderPage();toast('Trusted-device labels cleared.','success');break;
-    case 'edit-device':editDeviceName();break;
-    case 'set-theme-dark':setTheme('dark');renderPage();break;case 'set-theme-light':setTheme('light');renderPage();break;
-    case 'clear-local-data':openModal('Clear local app data',`<div class="modal-content-text">This removes received-file records, local activity history and trusted-device labels from this browser. It cannot remove downloaded copies from your device's Downloads folder.</div>`,[{id:'confirm-clear-local',label:'Clear local data',kind:'danger'},{id:'cancel',label:'Cancel',kind:'quiet'}]);break;
-    case 'install-pwa':if(state.installPrompt){state.installPrompt.prompt();const result=await state.installPrompt.userChoice;state.installPrompt=null;toast(result.outcome==='accepted'?'Installation started.':'Installation dismissed.',result.outcome==='accepted'?'success':'info');renderPage();}else toast('Use your browser menu → Install app / Add to Home Screen.','info');break;
-    case 'copy-incoming-text':{copyText(element.dataset.text||element.parentElement.querySelector('p')?.textContent||'');break;}
-  }
-}
-
-$('#pageRoot').addEventListener('click',event=>{
-  const actionEl=event.target.closest('[data-action]');if(actionEl){event.preventDefault();handleAction(actionEl.dataset.action,actionEl);}
-});
-document.addEventListener('click',event=>{
-  const nav=event.target.closest('[data-page]');if(nav){setPage(nav.dataset.page);}
-  if(event.target.closest('#mobileMore'))$('#sidebar').classList.toggle('open');
-  if(event.target.closest('#editDeviceName')||event.target.closest('#profileButton'))editDeviceName();
-  if(event.target.closest('#themeToggle')){setTheme(state.theme==='dark'?'light':'dark');}
-});
-$('#fileInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
-$('#folderInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
-$('#apkInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
-$('#pageRoot').addEventListener('input',event=>{
-  if(event.target.id==='fileSearch'){state.search=event.target.value;const pos=event.target.selectionStart;renderPage();const input=$('#fileSearch');input?.focus();input?.setSelectionRange(pos,pos);}
-  if(event.target.id==='historySearch'){state.search=event.target.value;const pos=event.target.selectionStart;renderPage();const input=$('#historySearch');input?.focus();input?.setSelectionRange(pos,pos);}
-});
-$('#pageRoot').addEventListener('change',event=>{if(event.target.id==='fileFilter'){state.filter=event.target.value;renderPage();}});
-$('#pageRoot').addEventListener('dragover',event=>{if(event.target.closest('#dropzone')){event.preventDefault();$('#dropzone').classList.add('dragover');}});
-$('#pageRoot').addEventListener('dragleave',event=>{if(event.target.closest('#dropzone'))$('#dropzone').classList.remove('dragover');});
-$('#pageRoot').addEventListener('drop',event=>{if(event.target.closest('#dropzone')){event.preventDefault();$('#dropzone').classList.remove('dragover');if(event.dataTransfer?.files?.length)addFiles(event.dataTransfer.files);}});
-$('#modalClose').addEventListener('click',closeModal);$('#modalBackdrop').addEventListener('click',event=>{if(event.target===$('#modalBackdrop'))closeModal();});
-$('#modalActions').addEventListener('click',async event=>{
-  const id=event.target.closest('[data-modal-action]')?.dataset.modalAction;if(!id)return;
-  if(id==='cancel'){closeModal();return;}
-  if(id==='download-preview'){const previewId=state.previewId;closeModal();if(previewId)await downloadReceived(previewId);return;}
-  if(id==='save-device-name'){
-    const name=$('#newDeviceName')?.value.trim();if(!name){toast('Enter a device name.','error');return;}
-    state.deviceName=name.slice(0,36);localStorage.setItem('sa-device-name',state.deviceName);closeModal();updateHeader();renderPage();toast('Device nickname updated.','success');
-  }
-  if(id==='confirm-clear-local'){
-    try{if(state.db){await dbRequest('received','readwrite',s=>s.clear());}if(state.opfs){try{await state.opfs.removeEntry('received',{recursive:true});}catch{}}state.received=[];state.history=[];state.trusted=[];state.incomingTexts=[];localStorage.removeItem('sa-history');localStorage.removeItem('sa-trusted');closeModal();renderPage();toast('Local app records cleared.','success');}catch(err){toast(err.message||'Could not clear local data.','error');}
-  }
-});
-
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();state.installPrompt=event;if(state.page==='install')renderPage();});
-window.addEventListener('appinstalled',()=>{state.installPrompt=null;toast('SHARE ANYTHING was installed.','success');});
-window.addEventListener('online',()=>toast('Network connection restored.','success'));
-window.addEventListener('offline',()=>toast('This device is offline. Remote pairing may be unavailable.','error'));
-window.addEventListener('beforeunload',()=>{stopScanner();});
-
-async function init() {
-  setTheme(state.theme); await initStorage();
-  $('#deviceNameLabel').textContent=state.deviceName;$('#profileShortName').textContent=state.deviceName.toUpperCase().slice(0,18);
-  renderPage();
-  connectSocket();
-  const room=new URL(location.href).searchParams.get('room');
-  if(room){const input=$('#joinCodeInput');if(input)input.value=room;setPage('connect');setTimeout(()=>{const joinInput=$('#joinCodeInput');if(joinInput)joinInput.value=room.toUpperCase();toast('Invitation detected. Press Join with code to request access.','info');},150);}
-  updateHeader();
-}
-init().catch(err=>{console.error(err);toast('App initialization failed: '+err.message,'error');});
-
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091410">
+<meta name="description" content="SHARE ANYTHING — a browser-based universal device network for direct peer-to-peer file sharing.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>SHARE ANYTHING — Universal Device Network</title>
+<style>
+:root{color-scheme:dark;--bg:#08110f;--panel:#101d19;--panel2:#14241f;--line:#263b33;--text:#edf5ef;--muted:#9aada3;--gold:#d5ad62;--teal:#62d5b2;--red:#ff7777;--blue:#86baff;--shadow:0 18px 50px #0006}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(900px 500px at 80% -10%,#24463855,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+.sidebar{border-right:1px solid var(--line);background:#0b1713ed;padding:22px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh;z-index:15}.brand{display:flex;gap:12px;align-items:center;padding:3px 8px}.brandmark{width:42px;height:42px;border:1px solid #8e7445;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:22px;background:linear-gradient(145deg,#253a2d,#111b17)}.brand strong{display:block;letter-spacing:.12em;font-size:14px}.brand small{color:var(--muted);font-size:10px;letter-spacing:.17em}.navlabel{color:#71867b;font-size:10px;font-weight:800;letter-spacing:.18em;padding:0 12px;margin:4px 0 8px}.nav{display:grid;gap:5px}.nav button{width:100%;border:1px solid transparent;background:transparent;color:#b8c9c0;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#1b3028;border-color:#2b4b3d;color:#fff}.nav .num{margin-left:auto;font-size:10px;color:#81978c}.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;background:#101e19}.sidebottom small{color:var(--muted)}
+main{min-width:0;padding:26px clamp(16px,3vw,42px) 60px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:800}.topbar h1{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:5px 0 0;letter-spacing:-.04em}.top-actions{display:flex;align-items:center;gap:10px}.device-pill,.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#102019;border-radius:999px;padding:8px 12px;color:#c8d7cf;font-size:12px}.dot{width:8px;height:8px;background:var(--teal);border-radius:50%;box-shadow:0 0 12px #62d5b2aa}.dot.off{background:#77847d;box-shadow:none}.page{display:none}.page.active{display:block}.hero{border:1px solid #3b5143;border-radius:20px;padding:clamp(20px,4vw,34px);background:linear-gradient(120deg,#1a3429ed,#10201c 60%,#1b2922);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #d5ad6224;border-radius:50%;right:-80px;top:-140px;box-shadow:0 0 0 30px #d5ad6208,0 0 0 60px #d5ad6206}.hero h2{font-size:clamp(25px,4vw,42px);line-height:1.08;max-width:720px;margin:10px 0}.hero p{color:#b5c9bd;max-width:650px;margin:0 0 20px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.btn{border:1px solid #3c5548;background:#1a2c24;color:#eaf4ed;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{filter:brightness(1.16)}.btn.primary{background:linear-gradient(135deg,#d9b56f,#a98546);border-color:#e4c481;color:#172018}.btn.ghost{background:transparent}.btn.danger{border-color:#6c3838;color:#ffb0b0;background:#351d1d}.btn.small{padding:7px 10px;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px}.metric,.card{background:linear-gradient(160deg,#14231e,#101b17);border:1px solid var(--line);border-radius:15px;padding:17px}.metric small,.muted{color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:5px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}.sectionhead h2{font-size:18px;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:3px 0 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card h3{margin:0 0 6px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:13px}.cardicon{width:38px;height:38px;border-radius:11px;background:#20382d;border:1px solid #365543;color:var(--teal);display:grid;place-items:center;font-size:18px;margin-bottom:13px}.formrow{display:flex;gap:9px;flex-wrap:wrap}.field{width:100%;background:#091410;border:1px solid #34483e;color:var(--text);border-radius:10px;padding:11px 12px;outline:none;min-width:0}.field:focus{border-color:var(--teal);box-shadow:0 0 0 3px #62d5b21a}.fieldwrap{display:grid;gap:6px;min-width:0}.fieldwrap label{font-size:11px;color:#a8bbb0;font-weight:700}.fieldwrap.grow{flex:1}.field.code{font-size:22px;letter-spacing:.22em;text-align:center;text-transform:uppercase;font-weight:800}.roombox{display:grid;grid-template-columns:1fr 1fr;gap:14px}.roombox .card{min-height:210px}.roomcode{font-size:29px;letter-spacing:.2em;color:var(--gold);font-weight:850;margin:12px 0}.peer{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:11px;margin-top:8px;background:#0c1813}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#294637;color:#a8ead2;font-weight:800}.peerinfo{flex:1;min-width:0}.peerinfo strong{display:block;font-size:13px}.peerinfo small{color:var(--muted);font-size:11px}.dropzone{border:1px dashed #547564;border-radius:15px;padding:28px;text-align:center;background:#102019;transition:.2s}.dropzone.drag{border-color:var(--teal);background:#19382c}.dropzone .bigicon{font-size:30px;color:var(--teal)}.dropzone h3{margin:7px 0 3px}.dropzone p{margin:0 0 14px;color:var(--muted);font-size:12px}.filelist{display:grid;gap:8px;margin-top:14px}.fileitem{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#0e1a15;border-radius:11px;padding:10px}.fileglyph{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:#20372c;color:var(--gold)}.filemeta{flex:1;min-width:0}.filemeta strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filemeta small{font-size:10px;color:var(--muted)}.progress{height:6px;background:#26382f;border-radius:99px;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#55cba7,#d5ad62);width:0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}.table{width:100%;border-collapse:collapse;min-width:520px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:#9eb1a6;background:#13221c}.table td{color:#dce8e0}.table tr:last-child td{border:0}.empty{border:1px dashed #354a3e;border-radius:13px;padding:24px;text-align:center;color:var(--muted);font-size:13px}.notice{border:1px solid #5a4b2d;background:#2a2417;color:#e8d4a9;border-radius:11px;padding:11px 13px;font-size:12px;margin:12px 0}.notice.error{border-color:#6a3b3b;background:#2c1919;color:#ffc0c0}.notice.success{border-color:#315d49;background:#14291f;color:#aee8c8}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab{border:1px solid var(--line);background:#101d18;color:#aebfb5;padding:8px 12px;border-radius:9px;font-size:12px}.tab.active{border-color:#547c67;background:#1c3529;color:#fff}.preview{min-height:210px;border:1px solid var(--line);border-radius:13px;background:#09130f;display:grid;place-items:center;overflow:hidden;padding:10px}.preview img,.preview video{max-width:100%;max-height:440px}.preview audio{width:min(100%,450px)}.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modalback.show{display:flex}.modal{width:min(560px,100%);max-height:85vh;overflow:auto;background:#112019;border:1px solid #40584a;border-radius:17px;padding:20px;box-shadow:var(--shadow)}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:13px}.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.toastwrap{position:fixed;right:18px;bottom:18px;display:grid;gap:8px;z-index:40}.toast{background:#1c3026;border:1px solid #46634f;padding:11px 15px;border-radius:11px;box-shadow:var(--shadow);font-size:13px;max-width:min(360px,90vw)}.toast.bad{background:#351e1e;border-color:#744242}.mobilemenu{display:none}.checkrow{display:flex;align-items:center;gap:9px;color:#dbe7df;font-size:12px}.checkrow input{accent-color:#63cfae;width:16px;height:16px}.pilltag{display:inline-block;border:1px solid #3b5948;border-radius:999px;color:#aee8cb;padding:3px 8px;font-size:10px}.fileactions{display:flex;gap:6px;flex-wrap:wrap}.subtle{color:#8ea298;font-size:11px}.footnote{color:#809489;font-size:11px;margin-top:20px;line-height:1.6}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-280px;top:0;width:260px;transition:left .2s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobilemenu{display:inline-flex}.metrics{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}main{padding-top:18px}}@media(max-width:620px){.topbar{align-items:flex-start}.top-actions .device-pill{display:none}.roombox,.grid2,.grid3{grid-template-columns:1fr}.hero{padding:21px}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:21px}.sectionhead{align-items:start}.hide-mobile{display:none}}
+</style>
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard" aria-label="SHARE ANYTHING home">
-        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>SHARE<span>ANYTHING</span></strong><small>UNIVERSAL DEVICE NETWORK</small></span>
-      </a>
-      <div class="sidebar-device">
-        <div class="device-avatar" id="deviceAvatar">◈</div>
-        <div class="device-ident"><strong id="deviceNameLabel">My Device</strong><small id="deviceRoleLabel">This browser</small></div>
-        <button class="icon-button tiny" id="editDeviceName" title="Change device name" aria-label="Change device name">✎</button>
-      </div>
-      <nav class="nav-scroll" aria-label="Main navigation">
-        <div class="nav-group-label">WORKSPACE</div>
-        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Overview</span><kbd>01</kbd></button>
-        <button class="nav-item" data-page="connect"><span class="nav-icon">⌁</span><span>Connect</span><kbd>02</kbd><i class="nav-dot" id="connectionDot"></i></button>
-        <button class="nav-item" data-page="send"><span class="nav-icon">↗</span><span>Send</span><kbd>03</kbd></button>
-        <button class="nav-item" data-page="receive"><span class="nav-icon">↙</span><span>Receive</span><kbd>04</kbd><b class="nav-count" id="incomingCount" hidden>0</b></button>
-        <div class="nav-group-label">LIBRARY</div>
-        <button class="nav-item" data-page="applications"><span class="nav-icon">▦</span><span>Applications</span><kbd>05</kbd></button>
-        <button class="nav-item" data-page="files"><span class="nav-icon">▤</span><span>File Manager</span><kbd>06</kbd></button>
-        <button class="nav-item" data-page="media"><span class="nav-icon">▧</span><span>Media Studio</span><kbd>07</kbd></button>
-        <button class="nav-item" data-page="downloads"><span class="nav-icon">⇩</span><span>Download Center</span><kbd>08</kbd></button>
-        <div class="nav-group-label">SHARING NETWORK</div>
-        <button class="nav-item" data-page="groups"><span class="nav-icon">◎</span><span>Group Sharing</span><kbd>09</kbd></button>
-        <button class="nav-item" data-page="content"><span class="nav-icon">⌘</span><span>Clipboard & Content</span><kbd>10</kbd></button>
-        <button class="nav-item" data-page="contacts"><span class="nav-icon">♙</span><span>Contacts</span><kbd>11</kbd></button>
-        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span><span>History</span><kbd>12</kbd></button>
-        <div class="nav-group-label">MANAGEMENT</div>
-        <button class="nav-item" data-page="devices"><span class="nav-icon">▣</span><span>Devices</span><kbd>13</kbd></button>
-        <button class="nav-item" data-page="security"><span class="nav-icon">⬡</span><span>Security</span><kbd>14</kbd></button>
-        <button class="nav-item" data-page="install"><span class="nav-icon">↓</span><span>Install</span><kbd>15</kbd></button>
-        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span><kbd>16</kbd></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="server-status"><span class="status-light" id="serverLight"></span><span id="serverStatusText">Checking network service</span></div>
-        <div class="sidebar-footer"><span>SHARE ANYTHING</span><span>v1.0.0</span></div>
-      </div>
-    </aside>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">⇄</div><div><strong>SHARE ANYTHING</strong><small>UNIVERSAL DEVICE NETWORK</small></div></div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-page="overview">⌂ <span>Overview</span><span class="num">01</span></button><button data-page="connect">⌁ <span>Connect</span><span class="num">02</span></button><button data-page="send">↗ <span>Send</span><span class="num">03</span></button><button data-page="receive">↙ <span>Receive</span><span class="num">04</span></button></nav></div>
+  <div><div class="navlabel">LIBRARY</div><nav class="nav"><button data-page="applications">▦ <span>Applications</span><span class="num">05</span></button><button data-page="files">▤ <span>File Manager</span><span class="num">06</span></button><button data-page="media">▧ <span>Media Studio</span><span class="num">07</span></button><button data-page="downloads">⇩ <span>Download Center</span><span class="num">08</span></button></nav></div>
+  <div><div class="navlabel">SHARING NETWORK</div><nav class="nav"><button data-page="group">◎ <span>Group Sharing</span><span class="num">09</span></button></nav></div>
+  <div class="sidebottom"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:12px">NETWORK STATUS</strong><span class="dot off" id="sideDot"></span></div><small id="sideStatus">Connecting…</small></div>
+</aside>
+<main>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn ghost mobilemenu" id="menuBtn" aria-label="Open navigation">☰</button><div><div class="eyebrow">DEVICE NETWORK / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Overview</h1></div></div><div class="top-actions"><span class="device-pill"><span class="dot off" id="topDot"></span><span id="connectionLabel">Connecting…</span></span><button class="btn small" id="settingsBtn">⚙ Settings</button></div></header>
+<section class="page active" id="page-overview">
+  <div class="hero"><div class="eyebrow">ONE NETWORK. YOUR DEVICES.</div><h2>Move files freely.<br><span style="color:var(--gold)">Connect everything.</span></h2><p>Pair devices with a room code, approve participants, and transfer files directly through encrypted WebRTC connections whenever your network allows.</p><div class="hero-actions"><button class="btn primary" data-goto="connect">＋ Connect a device</button><button class="btn" data-goto="send">↗ Send files</button></div></div>
+  <div class="metrics"><div class="metric"><small>Network status</small><strong id="metricStatus" style="font-size:17px">Connecting…</strong></div><div class="metric"><small>Connected devices</small><strong id="metricPeers">0</strong></div><div class="metric"><small>Transfers</small><strong id="metricTransfers">0</strong></div><div class="metric"><small>Received files</small><strong id="metricReceived">0</strong></div></div>
+  <div class="sectionhead"><div><h2>Quick access</h2><p>Core tools for your device network</p></div></div><div class="grid3"><div class="card"><div class="cardicon">⌁</div><h3>Device pairing</h3><p>Create a room or enter a six-character code. The room owner controls admission.</p></div><div class="card"><div class="cardicon">⇄</div><h3>Direct transfer</h3><p>Send files through encrypted WebRTC DataChannels between connected browsers.</p></div><div class="card"><div class="cardicon">▤</div><h3>Local library</h3><p>Review received files saved in this browser and download them again.</p></div></div>
+  <div class="sectionhead"><div><h2>Connected devices</h2><p>Devices currently in your sharing room</p></div><button class="btn small" data-goto="connect">Manage devices</button></div><div id="overviewPeers" class="empty">No devices connected. Create or join a room to begin.</div>
+  <p class="footnote">Files are transferred peer-to-peer; this server coordinates connection setup and does not relay file contents. Actual connectivity depends on both networks and may require a TURN relay.</p>
+</section>
+<section class="page" id="page-connect">
+  <div class="notice">Both devices must open this website and connect to the same signaling server. The room owner must approve each join request.</div>
+  <div class="roombox"><div class="card"><div class="cardicon">＋</div><h3>Create a sharing room</h3><p>Make a temporary room and share its code privately with devices you want to connect.</p><div style="margin-top:17px"><div class="fieldwrap"><label>YOUR DEVICE NAME</label><input class="field" id="deviceName" maxlength="36" placeholder="e.g. Android Device"></div><button class="btn primary" id="createRoomBtn" style="margin-top:12px;width:100%">Create room</button></div></div>
+  <div class="card"><div class="cardicon">⌁</div><h3>Join an existing room</h3><p>Enter the six-character code shown on the room owner's device.</p><div style="margin-top:17px"><div class="fieldwrap"><label>ROOM CODE</label><input class="field code" id="joinCode" maxlength="6" placeholder="ABC234" autocomplete="off"></div><button class="btn" id="joinRoomBtn" style="margin-top:12px;width:100%">Request to join</button></div></div></div>
+  <div class="sectionhead"><div><h2>Your current room</h2><p>Room codes are temporary pairing secrets. Share privately.</p></div><button class="btn danger small" id="leaveRoomBtn" disabled>Leave room</button></div><div class="card" id="roomPanel"><div class="empty">You are not in a room.</div></div>
+  <div class="sectionhead"><div><h2>Join requests</h2><p>Approve only devices you recognize</p></div></div><div id="requestsPanel" class="empty">No pending requests.</div>
+  <div class="sectionhead"><div><h2>Peers</h2><p>Active participants in this room</p></div></div><div id="peersPanel" class="empty">No connected devices yet.</div>
+</section>
+<section class="page" id="page-send">
+  <div class="sectionhead"><div><h2>Send files</h2><p>Choose files and send them to one or more connected devices.</p></div></div><div class="dropzone" id="dropzone"><div class="bigicon">⇧</div><h3>Drop files here</h3><p>or choose files from this device</p><input id="sendFilesInput" type="file" multiple hidden><button class="btn primary" id="chooseFilesBtn">Choose files</button></div>
+  <div class="sectionhead"><div><h2>Selected files</h2><p id="selectedSummary">No files selected</p></div><button class="btn small ghost" id="clearSelectedBtn">Clear</button></div><div id="selectedFiles" class="empty">Choose files to prepare a transfer.</div>
+  <div class="sectionhead"><div><h2>Send to</h2><p>Choose one or more connected recipients</p></div><button class="btn small ghost" id="selectAllPeersBtn">Select all</button></div><div id="recipientList" class="empty">Connect to a room first. You can send to all connected peers.</div>
+  <button class="btn primary" id="startSendBtn" style="margin-top:14px" disabled>↗ Start transfer</button><div class="sectionhead"><div><h2>Transfer activity</h2><p>Live progress for outgoing and incoming files</p></div></div><div id="transferList" class="empty">No transfers yet.</div>
+</section>
+<section class="page" id="page-receive"><div class="hero"><div class="eyebrow">INCOMING TRANSFERS</div><h2>Receive from your<br><span style="color:var(--gold)">connected devices.</span></h2><p>Keep this website open while files are being transferred. Incoming files are saved in this browser's local library when transfer completes.</p></div><div class="sectionhead"><div><h2>Incoming activity</h2><p>Files arriving from other room participants</p></div></div><div id="incomingList" class="empty">Waiting for an incoming transfer.</div></section>
+<section class="page" id="page-applications"><div class="sectionhead"><div><h2>Applications</h2><p>Open compatible files using apps available on this device.</p></div></div><div class="notice">A website cannot browse or launch every installed Android/PC application. Use the system file picker and your browser's supported file handlers.</div><div class="grid3"><div class="card"><div class="cardicon">▧</div><h3>Images</h3><p>Preview common image formats in Media Studio.</p><button class="btn small" style="margin-top:12px" data-goto="media">Open Media Studio</button></div><div class="card"><div class="cardicon">▶</div><h3>Audio & video</h3><p>Play supported audio and video files in your browser.</p><button class="btn small" style="margin-top:12px" data-goto="media">Open Media Studio</button></div><div class="card"><div class="cardicon">▤</div><h3>Documents</h3><p>Download received documents and open them with a compatible local app.</p><button class="btn small" style="margin-top:12px" data-goto="downloads">View downloads</button></div></div></section>
+<section class="page" id="page-files"><div class="sectionhead"><div><h2>File Manager</h2><p>Manage received files saved here and your current send selection.</p></div><button class="btn small" id="fileManagerAdd">＋ Add files</button></div><input id="managerInput" type="file" multiple hidden><div class="tabs"><button class="tab active" data-filetab="received">Received files</button><button class="tab" data-filetab="selected">Selected for sending</button></div><div id="managerList" class="empty">No received files saved in this browser yet.</div></section>
+<section class="page" id="page-media"><div class="sectionhead"><div><h2>Media Studio</h2><p>Preview image, audio and video files locally in your browser.</p></div><button class="btn small" id="mediaChoose">＋ Choose media</button></div><input id="mediaInput" type="file" accept="image/*,audio/*,video/*" hidden><div class="preview" id="mediaPreview"><div class="muted">Choose an image, audio or video file to preview it here.</div></div><div id="mediaInfo" class="muted" style="font-size:12px;margin-top:10px">No media selected.</div><div id="mediaTools" style="margin-top:12px"></div></section>
+<section class="page" id="page-downloads"><div class="sectionhead"><div><h2>Download Center</h2><p>Files received and stored in this browser's local library.</p></div><button class="btn small ghost" id="clearLibraryBtn">Clear library</button></div><div id="downloadList" class="empty">No received files yet.</div></section>
+<section class="page" id="page-group"><div class="hero"><div class="eyebrow">SHARING NETWORK</div><h2>One room.<br><span style="color:var(--gold)">Multiple devices.</span></h2><p>Invite participants into one room. Once approved, select multiple peers as recipients when sending files.</p><div class="hero-actions"><button class="btn primary" data-goto="connect">Create or join a room</button></div></div><div class="sectionhead"><div><h2>Group members</h2><p>Participants currently connected to your room</p></div></div><div id="groupPeers" class="empty">No group members. Connect to a room first.</div><div class="notice">Group delivery sends an individual encrypted WebRTC stream to each selected peer. Speed depends on your device and network. Room size is controlled by the server.</div></section>
+<footer class="footnote" style="border-top:1px solid var(--line);padding-top:16px;margin-top:30px">SHARE ANYTHING · Universal Device Network · <a href="/privacy.html" style="color:var(--teal)">Privacy</a> · <a href="/terms.html" style="color:var(--teal)">Terms</a> · Files are transferred peer-to-peer where network conditions allow.</footer>
+</main></div>
+<div class="modalback" id="settingsModal"><div class="modal"><h2>Connection settings</h2><p>By default, this website connects to its own deployed signaling server automatically. Change this only when using a separate server.</p><div class="fieldwrap"><label>OPTIONAL SIGNALING SERVER URL</label><input class="field" id="signalUrl" placeholder="wss://your-service.onrender.com/signal"></div><div class="fieldwrap" style="margin-top:12px"><label>DEVICE NAME</label><input class="field" id="settingsDeviceName" maxlength="36" placeholder="My device"></div><div class="notice">Use <b>wss://</b> when the website is hosted over HTTPS. Leave the server field empty to use this website's own server.</div><div class="modalactions"><button class="btn ghost" id="closeSettings">Cancel</button><button class="btn primary" id="saveSettings">Save & reconnect</button></div></div></div>
+<div class="toastwrap" id="toastwrap" aria-live="polite"></div>
+<div class="modalback" id="qrModal"><div class="modal" style="text-align:center"><h2>Room invitation QR</h2><p>Scan this code with another device to open SHARE ANYTHING and fill in the room code.</p><img id="qrImage" alt="Room invitation QR code" style="width:min(280px,75vw);height:auto;background:#fff;border-radius:12px;padding:12px;margin:12px auto"><div class="fieldwrap" style="text-align:left"><label>INVITE LINK</label><input class="field" id="qrInviteLink" readonly></div><div class="modalactions"><button class="btn ghost" id="closeQr">Close</button><button class="btn" id="copyInvite">Copy invite</button><button class="btn primary" id="shareInvite">Share</button></div></div></div>
+<script src="/runtime-config.js"></script>
+<script src="/native-bridge.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtBytes = n => { if (!Number.isFinite(n)) return '—'; if (n < 1024) return `${n} B`; const u=['KB','MB','GB','TB']; let i=-1; do { n/=1024; i++; } while(n>=1024 && i<u.length-1); return `${n.toFixed(n>=100?0:1)} ${u[i]}`; };
+const shortDate = d => new Date(d).toLocaleString();
+const state = { ws:null, deviceId:null, iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}], room:null, isHost:false, peers:new Map(), requests:new Map(), pcs:new Map(), channels:new Map(), candidates:new Map(), selected:[], transfers:[], received:[], libraryReady:false, reconnectDelay:1500, manualClose:false, fileTab:'received', activeSend:false, incoming:new Map(), pendingAcks:new Map() };
+let db = null;
 
-    <div class="main-column">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark mini"><span></span><span></span><span></span><span></span></span><strong>SHARE ANYTHING</strong></div>
-        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
-        <div class="top-actions">
-          <div class="connection-pill" id="topConnectionPill"><span class="status-light"></span><span>Not connected</span></div>
-          <button class="icon-button" id="themeToggle" title="Toggle light and dark theme" aria-label="Toggle theme">◐</button>
-          <button class="profile-button" id="profileButton" title="Device settings"><span class="profile-avatar">◈</span><span id="profileShortName">MY DEVICE</span><span class="chevron">⌄</span></button>
-        </div>
-      </header>
+// A light application-level ping keeps active WebSocket sessions observable to hosts
+// that put idle free instances to sleep. Mobile browsers can suspend background tabs.
+setInterval(() => {
+  if (state.ws?.readyState === WebSocket.OPEN) {
+    try { state.ws.send(JSON.stringify({ type: 'ping' })); } catch {}
+  }
+}, 4 * 60 * 1000);
 
-      <main id="pageRoot" class="page-root" tabindex="-1"></main>
+function toast(message, bad=false) { const el=document.createElement('div'); el.className='toast'+(bad?' bad':''); el.textContent=message; $('toastwrap').appendChild(el); setTimeout(()=>el.remove(),4200); }
+function showPage(name) { document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${name}`)); document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name)); const title={overview:'Overview',connect:'Connect',send:'Send',receive:'Receive',applications:'Applications',files:'File Manager',media:'Media Studio',downloads:'Download Center',group:'Group Sharing'}[name]||'Overview'; $('pageTitle').textContent=title; $('crumb').textContent=title.toUpperCase(); $('sidebar').classList.remove('open'); if(name==='files') renderManager(); if(name==='downloads') renderDownloads(); if(name==='send') renderRecipients(); }
+function setNetworkStatus(online,label) { $('topDot').classList.toggle('off',!online); $('sideDot').classList.toggle('off',!online); $('connectionLabel').textContent=label; $('sideStatus').textContent=label; $('metricStatus').textContent=online?'Online':'Offline'; }
+function updateMetrics() { $('metricPeers').textContent=state.peers.size; $('metricTransfers').textContent=state.transfers.length; $('metricReceived').textContent=state.received.length; }
+function isNativeApp() { return Boolean(window.SA_NATIVE?.isNative || window.Capacitor?.isNativePlatform?.()); }
+function getSignalUrl() {
+  const saved=localStorage.getItem('sa_signal_url')||'';
+  if(saved.trim()) return saved.trim();
+  const configured=window.SHARE_ANYTHING_CONFIG?.signalServerUrl||'';
+  if(configured.trim()) return configured.trim();
+  if(isNativeApp()) return '';
+  const proto=location.protocol==='https:'?'wss:':'ws:';
+  return `${proto}//${location.host}/signal`;
+}
+function copyText(text) {
+  if(navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+  const input=document.createElement('textarea'); input.value=text; input.style.position='fixed'; input.style.opacity='0'; document.body.appendChild(input); input.select();
+  try { document.execCommand('copy'); } finally { input.remove(); }
+  return Promise.resolve();
+}
+function sendSocket(obj) { if(state.ws?.readyState!==WebSocket.OPEN) { toast('The signaling server is not connected.',true); return false; } state.ws.send(JSON.stringify(obj)); return true; }
+function connectSignal() {
+  if(state.ws && (state.ws.readyState===WebSocket.OPEN || state.ws.readyState===WebSocket.CONNECTING)) return;
+  state.manualClose=false; let url=getSignalUrl();
+  if(!url) { setNetworkStatus(false,'Server URL required'); toast('Open Settings and enter the deployed secure WebSocket address (wss://…/signal).',true); return; }
+  try { const parsed=new URL(url); if(!['ws:','wss:'].includes(parsed.protocol)) throw new Error('Use ws:// or wss://'); } catch(e) { setNetworkStatus(false,'Invalid server URL'); toast(e.message,true); return; }
+  setNetworkStatus(false,'Connecting…');
+  try { const ws=new WebSocket(url); state.ws=ws;
+    ws.onopen=()=>{ state.reconnectDelay=1500; setNetworkStatus(true,'Server connected'); toast('Connected to the signaling server.'); };
+    ws.onmessage=event=>{ let msg; try{msg=JSON.parse(event.data)}catch{return} handleServerMessage(msg); };
+    ws.onerror=()=>{ setNetworkStatus(false,'Connection error'); };
+    ws.onclose=()=>{ if(state.ws===ws){ state.ws=null; setNetworkStatus(false,'Server disconnected'); if(state.room){ clearRoomLocal(); toast('Server connection ended. Reconnect to create or join a room again.',true); } } if(!ws.manualClose) { const delay=state.reconnectDelay; state.reconnectDelay=Math.min(15000,state.reconnectDelay*1.7); setTimeout(connectSignal,delay); } };
+  } catch(e) { setNetworkStatus(false,'Connection failed'); toast('Could not start the server connection: '+e.message,true); }
+}
+function handleServerMessage(msg) {
+  switch(msg.type) {
+    case 'hello': state.deviceId=msg.deviceId; if(Array.isArray(msg.iceServers)&&msg.iceServers.length) state.iceServers=msg.iceServers; break;
+    case 'room-created': state.room=msg.code; state.isHost=true; state.peers.clear(); state.requests.clear(); renderAll(); toast(`Room ${msg.code} created. Share the code with your other device.`); break;
+    case 'join-pending': toast('Join request sent. Waiting for the room owner to approve.'); break;
+    case 'join-approved': state.room=msg.code; state.isHost=false; state.peers.clear(); (msg.peers||[]).forEach(p=>state.peers.set(p.peerId,{name:p.peerName,deviceInfo:p.deviceInfo||{}})); renderAll(); for(const id of state.peers.keys()) maybeOffer(id); toast('You joined the room. Connecting to devices…'); break;
+    case 'join-denied': toast(msg.reason||'The room owner declined your request.',true); break;
+    case 'join-failed': toast(msg.reason||'Could not join that room.',true); break;
+    case 'join-request': state.requests.set(msg.requestId,{peerId:msg.peerId,name:msg.peerName,deviceInfo:msg.deviceInfo||{}}); renderRequests(); toast(`${msg.peerName||'A device'} requested to join.`); break;
+    case 'join-request-removed': state.requests.delete(msg.requestId); renderRequests(); break;
+    case 'peer-joined': state.peers.set(msg.peerId,{name:msg.peerName,deviceInfo:msg.deviceInfo||{}}); renderAll(); maybeOffer(msg.peerId); toast(`${msg.peerName||'A device'} joined your room.`); break;
+    case 'peer-left': closePeer(msg.peerId); state.peers.delete(msg.peerId); renderAll(); toast(`${msg.peerName||'A device'} left the room.`); break;
+    case 'signal': handleSignal(msg.from,msg.payload).catch(e=>toast('Connection negotiation failed: '+e.message,true)); break;
+    case 'left-room': clearRoomLocal(); toast('You left the room.'); break;
+    case 'room-closed': clearRoomLocal(); toast(msg.reason||'The room was closed.',true); break;
+    case 'pong': break;
+    case 'error': toast(msg.message||'Server error',true); break;
+  }
+}
+function clearRoomLocal() { for(const id of [...state.pcs.keys()]) closePeer(id); state.room=null; state.isHost=false; state.peers.clear(); state.requests.clear(); renderAll(); }
+function makeDeviceInfo() { return {platform:navigator.platform||'Browser device',browser:navigator.userAgent.includes('Firefox')?'Firefox':navigator.userAgent.includes('Edg/')?'Edge':navigator.userAgent.includes('Chrome')?'Chromium browser':'Browser'}; }
+function requestJoin() { const code=$('joinCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); $('joinCode').value=code; if(code.length!==6) return toast('Enter the complete six-character room code.',true); if(!state.deviceId) return toast('Still connecting to the signaling server.',true); const name=$('deviceName').value.trim()||$('settingsDeviceName').value.trim()||'Guest device'; localStorage.setItem('sa_device_name',name); sendSocket({type:'join-room',code,deviceName:name,deviceInfo:makeDeviceInfo()}); }
+function createRoom() { if(!state.deviceId) return toast('Still connecting to the signaling server.',true); const name=$('deviceName').value.trim()||'My device'; localStorage.setItem('sa_device_name',name); sendSocket({type:'create-room',deviceName:name}); }
+function leaveRoom() { if(!state.room) return; sendSocket({type:'leave-room'}); clearRoomLocal(); }
+function renderRoom() {
+  const box=$('roomPanel');
+  if(!state.room) { box.innerHTML='<div class="empty">You are not in a room.</div>'; $('leaveRoomBtn').disabled=true; return; }
+  $('leaveRoomBtn').disabled=false;
+  box.innerHTML=`<div class="eyebrow">${state.isHost?'ROOM OWNER':'ROOM MEMBER'}</div><div class="roomcode">${esc(state.room)}</div><div class="formrow"><button class="btn small" id="copyRoomCode">Copy room code</button><button class="btn small" id="showRoomQr">QR invite</button><button class="btn small" id="shareRoomInvite">Share invite</button><span class="pilltag">${state.peers.size+1} participant(s)</span></div><p class="subtle" style="margin-top:12px">Room owner: ${state.isHost?'This device':'Another device'} · Share this code privately.</p>`;
+  $('copyRoomCode').onclick=()=>copyText(state.room).then(()=>toast('Room code copied.')).catch(()=>toast('Copy failed; select the room code manually.',true));
+  $('showRoomQr').onclick=()=>showQrInvite();
+  $('shareRoomInvite').onclick=()=>shareRoomInvite();
+}
+function roomInviteUrl() {
+  const base=window.SHARE_ANYTHING_CONFIG?.websiteUrl || (location.protocol==='http:'||location.protocol==='https:' ? location.origin : '');
+  if(!base) return '';
+  const url=new URL('/',base); url.searchParams.set('room',state.room); return url.toString();
+}
+async function showQrInvite() {
+  if(!state.room) return;
+  const invite=roomInviteUrl() || `SHARE ANYTHING ROOM CODE: ${state.room}`;
+  if(!window.SA_QR?.toDataURL) return toast('QR generator is not available. Use the room code instead.',true);
+  try { $('qrImage').src=await window.SA_QR.toDataURL(invite); $('qrInviteLink').value=roomInviteUrl() || state.room; $('qrModal').classList.add('show'); }
+  catch(e) { toast('Could not create the invitation QR code: '+e.message,true); }
+}
+async function shareRoomInvite() {
+  if(!state.room) return;
+  const text=`Join my SHARE ANYTHING room. Room code: ${state.room}${roomInviteUrl()?'\n'+roomInviteUrl():''}`;
+  try {
+    if(window.SA_NATIVE?.isNative && window.SA_NATIVE?.shareText) await window.SA_NATIVE.shareText(text);
+    else if(navigator.share) await navigator.share({title:'SHARE ANYTHING room invite',text});
+    else { await copyText(text); toast('Invitation copied.'); }
+  } catch(e) { if(e?.name!=='AbortError') toast('Could not share the invitation.',true); }
+}
+function renderRequests() { const box=$('requestsPanel'); if(!state.requests.size) {box.className='empty';box.textContent='No pending requests.';return;} box.className=''; box.innerHTML=[...state.requests.entries()].map(([id,r])=>`<div class="peer"><div class="avatar">${esc((r.name||'D')[0].toUpperCase())}</div><div class="peerinfo"><strong>${esc(r.name)}</strong><small>${esc(r.deviceInfo.platform||'Unknown device')} · Waiting for approval</small></div><button class="btn danger small" data-deny="${esc(id)}">Deny</button><button class="btn primary small" data-approve="${esc(id)}">Approve</button></div>`).join(''); box.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>sendSocket({type:'approve-join',requestId:b.dataset.approve})); box.querySelectorAll('[data-deny]').forEach(b=>b.onclick=()=>sendSocket({type:'deny-join',requestId:b.dataset.deny})); }
+function peerListMarkup() { if(!state.peers.size) return '<div class="empty">No connected devices yet.</div>'; return [...state.peers.entries()].map(([id,p])=>`<div class="peer"><div class="avatar">${esc((p.name||'D')[0].toUpperCase())}</div><div class="peerinfo"><strong>${esc(p.name||'Device')}</strong><small>${esc(p.deviceInfo?.platform||'Peer device')} · ${state.channels.get(id)?.readyState==='open'?'Direct transfer ready':'Establishing direct link'}</small></div><span class="pilltag">${state.channels.get(id)?.readyState==='open'?'Ready':'Connecting'}</span></div>`).join(''); }
+function renderAll() { renderRoom(); renderRequests(); $('peersPanel').innerHTML=peerListMarkup(); $('overviewPeers').innerHTML=peerListMarkup(); $('groupPeers').innerHTML=peerListMarkup(); renderRecipients(); updateMetrics(); }
 
-      <footer class="app-footer"><span>DIRECT WHEN POSSIBLE · ENCRYPTED IN TRANSIT</span><span>YOUR FILES STAY YOURS <i>●</i></span></footer>
-    </div>
-  </div>
+function getPC(peerId) { let pc=state.pcs.get(peerId); if(pc) return pc; pc=new RTCPeerConnection({iceServers:state.iceServers}); state.pcs.set(peerId,pc); state.candidates.set(peerId,[]); pc.onicecandidate=e=>{if(e.candidate) sendSocket({type:'signal',target:peerId,payload:{kind:'candidate',candidate:e.candidate}})}; pc.onconnectionstatechange=()=>{ if(['failed','disconnected','closed'].includes(pc.connectionState)){ renderAll(); } }; pc.ondatachannel=e=>attachDataChannel(peerId,e.channel); return pc; }
+function attachDataChannel(peerId,dc) { state.channels.set(peerId,dc); dc.binaryType='arraybuffer'; dc.bufferedAmountLowThreshold=512*1024; dc.onopen=()=>{renderAll();toast(`Direct transfer link ready: ${state.peers.get(peerId)?.name||'device'}`)}; dc.onclose=()=>{state.channels.delete(peerId);renderAll()}; dc.onerror=()=>toast('A direct transfer channel reported an error.',true); dc.onmessage=e=>receiveData(peerId,e.data); renderAll(); }
+async function maybeOffer(peerId) { if(!state.deviceId||!peerId||state.deviceId.localeCompare(peerId)>=0) return; const pc=getPC(peerId); if(pc.signalingState!=='stable'||pc.localDescription) return; const dc=pc.createDataChannel('share-anything-files',{ordered:true}); attachDataChannel(peerId,dc); try { const offer=await pc.createOffer(); await pc.setLocalDescription(offer); sendSocket({type:'signal',target:peerId,payload:{kind:'offer',sdp:pc.localDescription}}); } catch(e) { toast('Could not start peer connection: '+e.message,true); } }
+async function flushCandidates(peerId,pc) { const queued=state.candidates.get(peerId)||[]; state.candidates.set(peerId,[]); for(const c of queued){try{await pc.addIceCandidate(c)}catch(e){console.warn('ICE candidate skipped',e)}} }
+async function handleSignal(peerId,payload) { if(!peerId||!payload) return; const pc=getPC(peerId); if(payload.kind==='offer') { await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)); await flushCandidates(peerId,pc); const answer=await pc.createAnswer(); await pc.setLocalDescription(answer); sendSocket({type:'signal',target:peerId,payload:{kind:'answer',sdp:pc.localDescription}}); }
+  else if(payload.kind==='answer') { await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)); await flushCandidates(peerId,pc); }
+  else if(payload.kind==='candidate') { const candidate=new RTCIceCandidate(payload.candidate); if(pc.remoteDescription) {try{await pc.addIceCandidate(candidate)}catch(e){console.warn('ICE candidate skipped',e)}} else state.candidates.get(peerId).push(candidate); }
+}
+function closePeer(peerId) { for(const [id,pending] of state.pendingAcks){if(pending.peerId===peerId)pending.reject(new Error('The connected device left during transfer.'));} const dc=state.channels.get(peerId); try{dc?.close()}catch{} const pc=state.pcs.get(peerId); try{pc?.close()}catch{} state.channels.delete(peerId);state.pcs.delete(peerId);state.candidates.delete(peerId);state.incoming.delete(peerId);renderIncoming(); }
+function waitChannel(peerId,timeout=25000) { return new Promise((resolve,reject)=>{const start=Date.now(); const check=()=>{const dc=state.channels.get(peerId);if(dc?.readyState==='open')return resolve(dc);if(Date.now()-start>timeout)return reject(new Error('Direct link is not ready. Check both devices and retry.'));setTimeout(check,250)};check()}) }
+function updateProgressElement(id,pct,label) { const el=document.querySelector(`[data-transfer="${CSS.escape(id)}"]`); if(!el)return; const bar=el.querySelector('.progress span'); if(bar)bar.style.width=`${Math.max(0,Math.min(100,pct))}%`; const small=el.querySelector('[data-progress-label]'); if(small)small.textContent=label; }
+function addTransfer(record) { state.transfers.unshift(record); state.transfers=state.transfers.slice(0,40); renderTransfers(); updateMetrics(); }
+function renderTransfers() { const box=$('transferList'); if(!state.transfers.length){box.className='empty';box.textContent='No transfers yet.';return;} box.className='filelist'; box.innerHTML=state.transfers.map(t=>`<div class="fileitem" data-transfer="${esc(t.id)}"><div class="fileglyph">${t.direction==='in'?'⇩':'⇧'}</div><div class="filemeta"><strong>${esc(t.name)}</strong><small>${esc(t.peerName||'Device')} · ${fmtBytes(t.size)} · <span data-progress-label>${esc(t.status)}</span></small><div class="progress"><span style="width:${t.progress||0}%"></span></div></div><span class="pilltag">${t.direction==='in'?'IN':'OUT'}</span></div>`).join(''); }
+function renderIncoming() { const active=[...state.incoming.values()]; const box=$('incomingList'); if(!active.length){box.className='empty';box.textContent='Waiting for an incoming transfer.';return;} box.className='filelist';box.innerHTML=active.map(t=>`<div class="fileitem"><div class="fileglyph">⇩</div><div class="filemeta"><strong>${esc(t.name)}</strong><small>${esc(t.peerName)} · ${fmtBytes(t.received)} / ${fmtBytes(t.size)}</small><div class="progress"><span style="width:${t.size?100*t.received/t.size:0}%"></span></div></div><span class="pilltag">RECEIVING</span></div>`).join(''); }
+async function waitWritable(dc) { if(dc.readyState!=='open') throw new Error('Connection closed during transfer.'); if(dc.bufferedAmount<1024*1024)return; await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Transfer stalled because the connection is not accepting data.')),30000); dc.onbufferedamountlow=()=>{clearTimeout(timer);resolve()}; }); }
+function waitForFileAck(id, peerId, timeout=180000) {
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{state.pendingAcks.delete(id);reject(new Error('The receiver did not confirm the file. Keep both apps open and try again.'));},timeout);
+    state.pendingAcks.set(id,{peerId,resolve:()=>{clearTimeout(timer);state.pendingAcks.delete(id);resolve();},reject:error=>{clearTimeout(timer);state.pendingAcks.delete(id);reject(error);}});
+  });
+}
+async function sendOneFile(file,peerId) {
+  const dc=await waitChannel(peerId); const peer=state.peers.get(peerId); const id=crypto.randomUUID();
+  const record={id,name:file.name,size:file.size,progress:0,status:'Preparing',direction:'out',peerName:peer?.name||'Device'}; addTransfer(record);
+  dc.send(JSON.stringify({type:'file-start',id,name:file.name,size:file.size,mime:file.type||'application/octet-stream',lastModified:file.lastModified||Date.now()}));
+  const chunkSize=64*1024; let sent=0;
+  while(sent<file.size) {
+    await waitWritable(dc);
+    const chunk=await file.slice(sent,Math.min(sent+chunkSize,file.size)).arrayBuffer();
+    if(dc.readyState!=='open') throw new Error('Connection closed during transfer.');
+    dc.send(chunk); sent+=chunk.byteLength; record.progress=file.size?sent/file.size*100:100;
+    record.status=`${fmtBytes(sent)} / ${fmtBytes(file.size)}`; updateProgressElement(id,record.progress,record.status);
+  }
+  await waitWritable(dc); record.status='Waiting for receiver confirmation…'; updateProgressElement(id,record.progress,record.status);
+  const acknowledgement=waitForFileAck(id,peerId); dc.send(JSON.stringify({type:'file-end',id}));
+  await acknowledgement; record.progress=100; record.status='Sent and verified by receiver'; updateProgressElement(id,100,record.status);
+}
+async function startSend() { if(state.activeSend)return; if(!state.selected.length)return toast('Choose at least one file first.',true); const recipients=[...document.querySelectorAll('[data-recipient]:checked')].map(x=>x.value); if(!recipients.length)return toast('Select at least one connected device.',true); state.activeSend=true; $('startSendBtn').disabled=true; try { for(const peerId of recipients) for(const file of state.selected) { toast(`Sending ${file.name} to ${state.peers.get(peerId)?.name||'device'}…`); await sendOneFile(file,peerId); } toast('All selected file transfers have been sent.'); } catch(e) { toast(e.message||'Transfer failed.',true); } finally { state.activeSend=false; $('startSendBtn').disabled=!state.selected.length||!state.peers.size; renderTransfers(); } }
+function receiveData(peerId,data) {
+  const peer=state.peers.get(peerId); const dc=state.channels.get(peerId);
+  if(typeof data==='string') {
+    let msg; try{msg=JSON.parse(data)}catch{return;}
+    if(msg.type==='file-ack') {
+      const pending=state.pendingAcks.get(msg.id); if(pending) pending.resolve(); return;
+    }
+    if(msg.type==='file-error') {
+      const pending=state.pendingAcks.get(msg.id); if(pending) pending.reject(new Error(msg.message||'The receiver could not save the file.'));
+      return;
+    }
+    if(msg.type==='file-start') {
+      if(state.incoming.has(peerId)) { dc?.readyState==='open' && dc.send(JSON.stringify({type:'file-error',id:msg.id,message:'Another file is already being received from this device.'})); return; }
+      const incoming={id:msg.id,name:String(msg.name||'received-file').slice(0,220),size:Math.max(0,Number(msg.size)||0),mime:msg.mime||'application/octet-stream',chunks:[],received:0,peerName:peer?.name||'Device'};
+      state.incoming.set(peerId,incoming);
+      addTransfer({id:msg.id,name:incoming.name,size:incoming.size,progress:0,status:'Receiving',direction:'in',peerName:incoming.peerName}); renderIncoming(); return;
+    }
+    if(msg.type==='file-end') finishIncoming(peerId,msg.id).catch(error=>{
+      const incoming=state.incoming.get(peerId);
+      if(incoming) state.incoming.delete(peerId);
+      const failedTransfer=state.transfers.find(item=>item.id===msg.id); if(failedTransfer){failedTransfer.status='Save failed';updateProgressElement(msg.id,failedTransfer.progress,failedTransfer.status);}
+      if(dc?.readyState==='open') dc.send(JSON.stringify({type:'file-error',id:msg.id,message:error.message||'Could not save received file.'}));
+      renderIncoming(); toast('Could not save received file: '+error.message,true);
+    });
+    return;
+  }
+  const incoming=state.incoming.get(peerId); if(!incoming) return;
+  let part;
+  if(data instanceof ArrayBuffer) part=data;
+  else if(data instanceof Blob) part=data;
+  else return;
+  incoming.chunks.push(part); incoming.received+=data.byteLength??data.size??0;
+  const pct=incoming.size?incoming.received/incoming.size*100:100;
+  updateProgressElement(incoming.id,pct,`${fmtBytes(incoming.received)} / ${fmtBytes(incoming.size)}`); renderIncoming();
+}
+async function finishIncoming(peerId,id) {
+  const incoming=state.incoming.get(peerId); if(!incoming||incoming.id!==id) return;
+  if(incoming.received!==incoming.size) throw new Error(`Incomplete transfer: received ${fmtBytes(incoming.received)} of ${fmtBytes(incoming.size)}.`);
+  const blob=new Blob(incoming.chunks,{type:incoming.mime});
+  if(!db) throw new Error('This browser could not open its local file library. Check storage permissions and available space.');
+  const record={id:crypto.randomUUID(),name:incoming.name,size:blob.size,type:incoming.mime,date:Date.now(),blob};
+  await saveFile(record);
+  const transfer=state.transfers.find(item=>item.id===id);
+  if(transfer){transfer.progress=100;transfer.status='Received and saved';updateProgressElement(id,100,transfer.status);}
+  state.incoming.delete(peerId); state.received.unshift(record); renderIncoming(); renderDownloads(); renderManager(); updateMetrics();
+  const dc=state.channels.get(peerId); if(dc?.readyState==='open') dc.send(JSON.stringify({type:'file-ack',id}));
+  toast(`Received and saved ${incoming.name}.`);
+}
+function chooseFiles(fileList) { const files=Array.from(fileList||[]); if(!files.length)return; const known=new Set(state.selected.map(f=>`${f.name}:${f.size}:${f.lastModified}`)); for(const f of files){const key=`${f.name}:${f.size}:${f.lastModified}`;if(!known.has(key)){state.selected.push(f);known.add(key)}} renderSelected(); renderRecipients(); }
+function renderSelected() { const box=$('selectedFiles'); $('selectedSummary').textContent=state.selected.length?`${state.selected.length} file(s) · ${fmtBytes(state.selected.reduce((a,f)=>a+f.size,0))}`:'No files selected'; if(!state.selected.length){box.className='empty';box.textContent='Choose files to prepare a transfer.'}else{box.className='filelist';box.innerHTML=state.selected.map((f,i)=>`<div class="fileitem"><div class="fileglyph">▤</div><div class="filemeta"><strong>${esc(f.name)}</strong><small>${fmtBytes(f.size)} · ${esc(f.type||'Unknown file type')}</small></div><button class="btn danger small" data-remove-file="${i}">Remove</button></div>`).join('');box.querySelectorAll('[data-remove-file]').forEach(b=>b.onclick=()=>{state.selected.splice(Number(b.dataset.removeFile),1);renderSelected();renderManager()})} $('startSendBtn').disabled=!state.selected.length||!state.peers.size||state.activeSend; }
+function renderRecipients() { const box=$('recipientList'); if(!state.peers.size){box.className='empty';box.textContent='Connect to a room first. You can send to all connected peers.'; $('startSendBtn').disabled=true;return;} box.className='card'; box.innerHTML=[...state.peers.entries()].map(([id,p])=>`<label class="checkrow" style="padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-recipient value="${esc(id)}" checked><span><b>${esc(p.name||'Device')}</b><br><small class="subtle">${esc(p.deviceInfo?.platform||'Connected peer')}</small></span></label>`).join(''); $('startSendBtn').disabled=!state.selected.length||!state.peers.size||state.activeSend; }
 
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <button data-page="dashboard" class="active"><span>⌂</span><small>Home</small></button>
-    <button data-page="connect"><span>⌁</span><small>Connect</small></button>
-    <button data-page="send"><span>↗</span><small>Send</small></button>
-    <button data-page="receive"><span>↙</span><small>Receive</small></button>
-    <button id="mobileMore"><span>☰</span><small>More</small></button>
-  </nav>
+function openDb() { return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){resolve(null);return} const req=indexedDB.open('share-anything-library',1); req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('files'))d.createObjectStore('files',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);}); }
+function dbRequest(mode,action,value) { return new Promise((resolve,reject)=>{if(!db){reject(new Error('Local browser storage is not available.'));return}const tx=db.transaction('files',mode);const store=tx.objectStore('files');let req;if(action==='put')req=store.put(value);else if(action==='getAll')req=store.getAll();else if(action==='delete')req=store.delete(value);else if(action==='clear')req=store.clear();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);}); }
+async function saveFile(fileRecord) { if(db) await dbRequest('readwrite','put',fileRecord); }
+async function loadFiles() { try { if(db) state.received=(await dbRequest('readonly','getAll')||[]).sort((a,b)=>b.date-a.date); } catch(e){console.warn(e)} updateMetrics(); }
+async function downloadRecord(file) {
+  if(window.SA_NATIVE?.isNative) {
+    await window.SA_NATIVE.saveBlob(file.blob,file.name||'download');
+    toast('Android share sheet opened. Choose Downloads or another app to export the file.');
+    return;
+  }
+  const url=URL.createObjectURL(file.blob); const a=document.createElement('a'); a.href=url; a.download=file.name||'download'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60_000);
+}
+function fileItemHtml(file) { return `<div class="fileitem"><div class="fileglyph">⇩</div><div class="filemeta"><strong>${esc(file.name)}</strong><small>${fmtBytes(file.size)} · ${esc(file.type||'File')} · ${shortDate(file.date)}</small></div><div class="fileactions"><button class="btn small" data-download="${esc(file.id)}">Download</button><button class="btn danger small" data-delete="${esc(file.id)}">Delete</button></div></div>`; }
+function wireFileActions(box) { box.querySelectorAll('[data-download]').forEach(b=>b.onclick=()=>{const f=state.received.find(x=>x.id===b.dataset.download);if(f)downloadRecord(f).catch(e=>toast('Download failed: '+e.message,true))}); box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{const id=b.dataset.delete;try{if(db)await dbRequest('readwrite','delete',id);state.received=state.received.filter(f=>f.id!==id);renderDownloads();renderManager();updateMetrics();}catch(e){toast('Could not delete file.',true)}}); }
+function renderDownloads() { const box=$('downloadList');if(!state.received.length){box.className='empty';box.textContent='No received files yet.';return}box.className='filelist';box.innerHTML=state.received.map(fileItemHtml).join('');wireFileActions(box); }
+function renderManager() { const box=$('managerList');if(state.fileTab==='selected'){if(!state.selected.length){box.className='empty';box.textContent='No files selected for sending.';return}box.className='filelist';box.innerHTML=state.selected.map((f,i)=>`<div class="fileitem"><div class="fileglyph">▤</div><div class="filemeta"><strong>${esc(f.name)}</strong><small>${fmtBytes(f.size)} · ${esc(f.type||'File')}</small></div><button class="btn danger small" data-selected-remove="${i}">Remove</button></div>`).join('');box.querySelectorAll('[data-selected-remove]').forEach(b=>b.onclick=()=>{state.selected.splice(Number(b.dataset.selectedRemove),1);renderSelected();renderManager()});return} if(!state.received.length){box.className='empty';box.textContent='No received files saved in this browser yet.';return}box.className='filelist';box.innerHTML=state.received.map(fileItemHtml).join('');wireFileActions(box); }
+async function clearLibrary() { if(!confirm('Delete all received files saved in this browser?'))return;try{if(db)await dbRequest('readwrite','clear');state.received=[];renderDownloads();renderManager();updateMetrics();toast('Local received-file library cleared.')}catch(e){toast('Could not clear the library.',true)} }
+function mediaPreview(file) { const preview=$('mediaPreview');const info=$('mediaInfo');const tools=$('mediaTools');tools.innerHTML='';const url=URL.createObjectURL(file);if(file.type.startsWith('image/')){preview.innerHTML=`<img src="${url}" alt="Selected image preview">`;tools.innerHTML='<button class="btn small" id="convertPng">Convert image to PNG</button>';setTimeout(()=>{const b=$('convertPng');if(b)b.onclick=()=>convertImageToPng(url,file.name)},0)}else if(file.type.startsWith('video/'))preview.innerHTML=`<video src="${url}" controls playsinline></video>`;else if(file.type.startsWith('audio/'))preview.innerHTML=`<audio src="${url}" controls></audio>`;else preview.innerHTML='<div class="muted">This media type cannot be previewed by this browser.</div>';info.textContent=`${file.name} · ${fmtBytes(file.size)} · ${file.type||'Unknown type'}`; }
+function convertImageToPng(url,name) { const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);canvas.toBlob(blob=>{if(!blob)return toast('Image conversion failed.',true);const a=document.createElement('a');const obj=URL.createObjectURL(blob);a.href=obj;a.download=name.replace(/\.[^.]+$/,'')+'.png';a.click();URL.revokeObjectURL(obj);toast('PNG copy created.')},'image/png')};img.onerror=()=>toast('Could not open this image.',true);img.src=url; }
 
-  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">SHARE ANYTHING</p><h2 id="modalTitle">Confirm action</h2></div><button class="icon-button" id="modalClose" aria-label="Close">×</button></div>
-      <div id="modalContent"></div>
-      <div class="modal-actions" id="modalActions"></div>
-    </section>
-  </div>
-  <input id="fileInput" type="file" multiple hidden>
-  <input id="folderInput" type="file" webkitdirectory multiple hidden>
-  <input id="apkInput" type="file" multiple accept=".apk,.xapk,.apks,.aab,.obb,application/vnd.android.package-archive" hidden>
+// Interface and navigation
+for(const b of document.querySelectorAll('[data-page]')) b.addEventListener('click',()=>showPage(b.dataset.page));
+for(const b of document.querySelectorAll('[data-goto]')) b.addEventListener('click',()=>showPage(b.dataset.goto));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');$('settingsBtn').onclick=()=>{$('signalUrl').value=localStorage.getItem('sa_signal_url')||window.SHARE_ANYTHING_CONFIG?.signalServerUrl||'';$('settingsDeviceName').value=localStorage.getItem('sa_device_name')||'';$('settingsModal').classList.add('show')};$('closeSettings').onclick=()=>$('settingsModal').classList.remove('show');
+$('saveSettings').onclick=()=>{const url=$('signalUrl').value.trim();if(url){try{const u=new URL(url);if(!['ws:','wss:'].includes(u.protocol))throw new Error();}catch{return toast('Enter a valid ws:// or wss:// address.',true)}}localStorage.setItem('sa_signal_url',url);const name=$('settingsDeviceName').value.trim();if(name){localStorage.setItem('sa_device_name',name);$('deviceName').value=name} $('settingsModal').classList.remove('show');if(state.room)leaveRoom();if(state.ws){const old=state.ws;state.ws=null;old.manualClose=true;old.close()}setTimeout(connectSignal,250)};
+$('deviceName').value=localStorage.getItem('sa_device_name')||'Android Device';$('settingsDeviceName').value=$('deviceName').value;
+$('createRoomBtn').onclick=createRoom;$('joinRoomBtn').onclick=requestJoin;$('joinCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6));$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')requestJoin()});$('leaveRoomBtn').onclick=leaveRoom;
+$('chooseFilesBtn').onclick=()=>$('sendFilesInput').click();$('sendFilesInput').onchange=e=>{chooseFiles(e.target.files);e.target.value=''};$('clearSelectedBtn').onclick=()=>{state.selected=[];renderSelected();renderManager()};$('startSendBtn').onclick=startSend;$('selectAllPeersBtn').onclick=()=>document.querySelectorAll('[data-recipient]').forEach(c=>c.checked=true);
+const dz=$('dropzone');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');chooseFiles(e.dataTransfer.files)});
+document.querySelectorAll('[data-filetab]').forEach(b=>b.onclick=()=>{state.fileTab=b.dataset.filetab;document.querySelectorAll('[data-filetab]').forEach(x=>x.classList.toggle('active',x===b));renderManager()});$('fileManagerAdd').onclick=()=>$('managerInput').click();$('managerInput').onchange=e=>{chooseFiles(e.target.files);e.target.value='';state.fileTab='selected';document.querySelectorAll('[data-filetab]').forEach(x=>x.classList.toggle('active',x.dataset.filetab==='selected'));renderManager()};$('mediaChoose').onclick=()=>$('mediaInput').click();$('mediaInput').onchange=e=>{const file=e.target.files?.[0];if(file)mediaPreview(file);e.target.value=''};$('clearLibraryBtn').onclick=clearLibrary;
+$('closeQr').onclick=()=>$('qrModal').classList.remove('show');
+$('copyInvite').onclick=()=>copyText($('qrInviteLink').value).then(()=>toast('Invite link copied.')).catch(()=>toast('Could not copy invite link.',true));
+$('shareInvite').onclick=()=>shareRoomInvite();
+const initialRoom=new URLSearchParams(location.search).get('room');
+if(initialRoom && /^[A-Z0-9]{6}$/i.test(initialRoom)) { $('joinCode').value=initialRoom.toUpperCase(); showPage('connect'); }
+
+(async()=>{try{db=await openDb();state.libraryReady=!!db}catch(e){toast('Browser storage could not be opened. Received-file saving may be unavailable.',true)}await loadFiles();renderAll();renderSelected();renderTransfers();connectSignal();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(()=>{});})();
+</script>
 </body>
 </html>

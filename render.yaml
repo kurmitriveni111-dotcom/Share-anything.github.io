@@ -1,11 +1,19 @@
 services:
   - type: web
-    name: share-anything-signaling
+    name: share-anything-network
     runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm install && npm run check
     startCommand: npm start
     healthCheckPath: /health
     envVars:
-      - key: NODE_VERSION
-        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: MAX_ROOM_SIZE
+        value: "8"
+      - key: MAX_PENDING_PER_ROOM
+        value: "12"
+      - key: MAX_TOTAL_CONNECTIONS
+        value: "250"
+      - key: WS_PATH
+        value: /signal

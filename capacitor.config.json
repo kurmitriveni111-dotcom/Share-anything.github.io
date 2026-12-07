@@ -1,0 +1,8 @@
+{
+  "appId": "com.lifefarm.shareanything",
+  "appName": "SHARE ANYTHING",
+  "webDir": "public",
+  "android": {
+    "allowMixedContent": false
+  }
+}

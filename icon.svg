@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SHARE ANYTHING icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19372c"/><stop offset="1" stop-color="#08120f"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f2d28b"/><stop offset="1" stop-color="#bd8d42"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8af0cd"/><stop offset="1" stop-color="#35a989"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" stroke="#b99558" stroke-opacity=".55" stroke-width="4"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#d5ad62" stroke-opacity=".12" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M112 205 H352" stroke="url(#gold)" stroke-width="34"/>
+    <path d="M307 149 L371 205 L307 261" stroke="url(#gold)" stroke-width="34"/>
+    <path d="M400 307 H160" stroke="url(#teal)" stroke-width="34"/>
+    <path d="M205 251 L141 307 L205 363" stroke="url(#teal)" stroke-width="34"/>
+  </g>
+  <circle cx="256" cy="256" r="17" fill="#edf5ef" fill-opacity=".92"/>
+</svg>

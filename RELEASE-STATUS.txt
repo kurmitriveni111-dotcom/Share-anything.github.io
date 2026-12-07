@@ -1,0 +1,38 @@
+SHARE ANYTHING — RELEASE 3.0 SOURCE PACKAGE STATUS
+
+INCLUDED
+- Full website frontend and PWA assets.
+- Node.js HTTP + WebSocket signaling service.
+- Temporary rooms, six-character codes, host approval/denial and multi-peer signaling.
+- WebRTC DataChannel file transfers, receiver confirmation and local received-file library.
+- QR invitations, group recipients, file manager, download center and media preview tools.
+- Capacitor Android wrapper source, Android icons, native share-sheet export and back-button handling.
+- Render Blueprint and GitHub Actions Android debug/release build workflow.
+- Release preflight, integration test source, deployment guide and Android signing guide.
+
+CHECKS COMPLETED IN THE BUILD WORKSPACE
+- Node syntax checks for server, helper scripts, native bridge and website inline JavaScript.
+- JSON parsing for package, Capacitor and PWA manifest files.
+- Android XML parsing and Render/GitHub workflow YAML parsing.
+- Website controls: 69 unique IDs, no duplicate IDs and no missing static JavaScript ID references.
+- PWA PNG signature and 192x192 / 512x512 icon dimensions.
+- Android preparation script exercised against a mocked Capacitor-generated project structure.
+- ZIP integrity check.
+
+NOT YET VERIFIED
+- npm dependency installation and `npm test` were not completed in this workspace because package registry access timed out.
+- A live two-device WebRTC file transfer has not been performed here.
+- The final Android Gradle APK/AAB build has not been run here.
+- No release signing key, deployed Render URL, signed APK or AAB is included.
+
+FINAL RELEASE STEPS
+1. Upload the archive contents to a GitHub repository root.
+2. Deploy the Render Blueprint and test /health.
+3. Perform real two-device tests, including sending files in both directions.
+4. Set SHARE_ANYTHING_WEBSITE_URL in GitHub Actions repository Variables.
+5. Generate and securely back up your own Android release keystore.
+6. Add the four Android signing secrets and run the Android workflow.
+7. Test the signed APK on multiple supported Android devices before public distribution.
+
+Do not advertise the app as production-ready until the missing end-to-end, Android build,
+privacy/legal and security checks have been completed.
